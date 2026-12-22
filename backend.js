@@ -3,8 +3,8 @@
    (Project URL e chave anon/publishable). Com elas vazias, o site funciona em MODO DEMONSTRAÇÃO:
    tudo fica salvo só neste aparelho, para testar. */
 window.IMO_CONFIG = {
-  url: '',
-  key: ''
+  url: 'https://ejjzykzlqqjmbvxlddnk.supabase.co',
+  key: 'sb_publishable_HXUI3M31eBUTef21CCFe-Q_Dmrkc00B'
 };
 
 window.Backend = (() => {
@@ -36,7 +36,7 @@ window.Backend = (() => {
     if (/at least 6|weak/i.test(txt)) return ERR.weak_password;
     return 'Não deu certo agora. Tente de novo em instantes.';
   };
-  const backTo = () => location.origin + location.pathname + '#aluno';
+  const backTo = () => location.origin + location.pathname;
 
   /* ---------------- Supabase de verdade ---------------- */
   async function req(path, { method = 'GET', body, auth = true, prefer } = {}) {
