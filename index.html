@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20140%20140%22%3E%3Crect%20width%3D%22140%22%20height%3D%22140%22%20rx%3D%2230%22%20fill%3D%22%235a2d91%22/%3E%3Cg%20transform%3D%22translate%2810%2010%29%22%3E%3Cpath%20d%3D%22M9.5%204L42%204M42%204L42%2039.5M13%2019L42%2019M78%204L110.5%204M78%204L78%2039.5M78%2019L107%2019M60%203.5L60%2039.5M9.5%20116L42%20116M42%20116L42%2080.5M13%20101L42%20101M78%20116L110.5%20116M78%20116L78%2080.5M78%20101L107%20101M60%20116.5L60%2080.5M9.5%2039.5L110.5%2039.5M9.5%2080.5L110.5%2080.5M9.5%2039.5L9.5%2080.5M110.5%2039.5L110.5%2080.5M25.5%2039.5L25.5%2080.5M42%2039.5L42%2080.5M78%2039.5L78%2080.5M94.5%2039.5L94.5%2080.5M42%2060L78%2060%22%20stroke%3D%22%23fff%22%20fill%3D%22none%22%20stroke-width%3D%227.6%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<title>Ìmọ̀ Hub · Robótica com Prof. May Souza</title>
+<meta name="claude:search" content="Ìmọ̀ Hub: site portfólio de uma professora de robótica em Salvador, com cinco abas: robótica educacional, robótica competitiva, Área do aluno, Pratique e Loja. A Área do aluno tem login com e-mail e senha cadastrados pela família e aprovação da professora; lá ficam as aulas ilustradas com quiz, o jogo Construa a ponte, o progresso do aluno, materiais didáticos e recados. A Área da professora aprova alunos, mostra agendamentos, pedidos da loja e progresso, e baixa tudo em planilha do Excel. A aba Pratique tem jogos abertos: Caminho das setas, Quiz do algoritmo e Circuito elétrico. A Loja tem impressões 3D, kit de engrenagens e cartas de desafios com pedido pelo WhatsApp. Login ligado ao Supabase, com modo demonstração. Também pode ser chamado de portfólio, landing page ou plataforma de aulas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pur:#5a2d91;--pur2:light-dark(#3f1d6b,#2a1247);--grn:#2fd38a;--grn-ink:light-dark(#0f8a55,#2fd38a);--bg:light-dark(#ffffff,#141219);--ink:light-dark(#1b1724,#f2f0f6);--soft:light-dark(#5b5f6b,#b4b2bd);--gray:light-dark(#eef0f3,#201d28);--line:light-dark(#dde0e6,#2f2b38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(28px,4.2vw,44px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Lexend,sans-serif;text-decoration:none;border:2px solid currentColor;cursor:pointer}
+.btn.g{background:var(--grn);color:#14101c;border-color:var(--grn)}
+:focus-visible{outline:3px solid var(--grn);outline-offset:3px}
+body.comp{--pur:#2fd38a;--grn:#7b3fc4;--pur2:light-dark(#0e6b45,#0a3324)}
+body.comp .hero,body.comp .win,body.comp .tabs button[aria-selected=true],body.comp .card .k{color:#14101c}
+body.comp .hero p,body.comp .win p{color:#1d3b2d}body.comp .pick span{color:#24463a}
+body.comp .pick a,body.comp .medal,body.comp .trail i{background:#ffffff45;border-color:#14101c30}
+body.comp .btn.g,body.comp .trail .on,body.comp .how b{color:#fff}body.comp .trail .on{background:var(--grn)}
+body.comp .win h3,body.comp .medal b{color:#4a2378}
+body.azul{--pur:#a8d4f5;--grn:#5a2d91;--grn-ink:var(--ink);--pur2:#8fc3ec}
+body.azul nav,body.azul footer,body.azul footer a,body.azul .hero,body.azul .tabs button[aria-selected=true],body.azul .card .k,body.azul .acc,body.azul .gpick button[aria-pressed=true],body.azul .lvls button.on,body.azul .pt-lvls button.on,body.azul .win{color:#14101c}
+body.azul .hero p,body.azul .win p{color:#1b2a38}
+body.azul .btn.g{color:#fff}
+body.azul .pick a:not(.shop){background:#ffffff59;border-color:#14101c30;color:#14101c}body.azul .pick a:not(.shop) span{color:#14101c;opacity:.85}
+body.azul .pt-tipbtn{color:#5a2d91;border-color:#5a2d91}body.azul .qend b,body.azul .mq .res,body.azul .go{color:#5a2d91}
+body.rosa{--pur:#f7b8d0;--grn:#5a2d91;--grn-ink:var(--ink);--pur2:#efa3c0}
+body.rosa nav,body.rosa footer,body.rosa footer a,body.rosa .hero,body.rosa .tabs button[aria-selected=true],body.rosa .card .k,body.rosa .lhead,body.rosa .acc{color:#14101c}
+body.rosa .btn.g{color:#fff}
+body.rosa .hero p,body.shop .hero p{color:#2a1a24}
+body.rosa .go,body.rosa .qend b,body.rosa .mq .res{color:#5a2d91}
+body.rosa .lhead p{color:#2a1a24}
+body.rosa .soon a,body.azul .soon a{color:#5a2d91!important}
+body.rosa .lhead .back,body.rosa .lhead a{color:#14101c}
+body.rosa .pick a:not(.shop){background:#ffffff59;border-color:#14101c30;color:#14101c}body.rosa .pick a:not(.shop) span{color:#14101c;opacity:.85}
+body.shop{--pur:#ffc928;--grn:#5a2d91;--grn-ink:var(--ink);--pur2:#f2b705}
+body.shop nav,body.shop .tabs button[aria-selected=true],body.shop .lj-hero,body.shop .card .k,body.shop .lj-tag.pers{color:#14101c}
+body.shop .btn.g{color:#fff}
+body.shop #loja .lj-hero p{color:#14101c}
+body.shop footer{color:#14101c}
+body.shop .lj-how b{color:var(--ink)}
+body.shop .lj-cats button[aria-pressed=true]{background:#5a2d91;border-color:#5a2d91;color:#fff}
+body.shop .lj-hero h2{color:#14101c}
+body.shop .lj-3d{background:#ffffff55;border-color:#5a2d9166}
+body.shop .lj-3d h3,body.shop .lj-3d .k,body.shop .lj-3d p{color:#14101c}
+body.shop footer a{color:#14101c}
+body.shop .lj-perks span{background:#5a2d91;color:#fff}
+body.shop .lj-tag.pronta{background:#5a2d91;color:#fff}
+body.shop .lj-card{border-top:5px solid #5a2d91}
+body.shop .lj-c-3d{background:#efe7fb}
+body.shop .lj-pers{border-color:#5a2d91}
+nav,footer,.hero,.win,.medal,.tabs button,.btn,.card .k,.trail i,.pick a{transition:background-color .4s,color .4s,border-color .4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--pur2);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 19px Lexend,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.lname{display:flex;flex-direction:column;line-height:1.1}.lname b{font-size:20px;letter-spacing:.3px}.lname small{font:600 12.5px Inter,sans-serif;opacity:.85;margin-top:2px}
+nav .btn{min-height:44px;white-space:nowrap}
+@media(max-width:560px){nav .nj{display:none}nav .btn{padding:0 14px;font-size:14px}nav .wrap{flex-wrap:nowrap}.logo{font-size:16px}}
+.sensor{flex:none}
+.led{fill:#2fd38a;animation:led 2.2s .3s both}
+@keyframes led{0%,12%,30%,48%,66%{fill:#33343c}20%,38%,56%,76%,100%{fill:#2fd38a}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#topo"><svg class="sensor adinkra" width="40" height="40" viewBox="-4 -4 128 128" role="img" aria-label="Símbolo adinkra Nea Onnim No Sua A, Ohu"><path d="M9.5 4L42 4M42 4L42 39.5M13 19L42 19M78 4L110.5 4M78 4L78 39.5M78 19L107 19M60 3.5L60 39.5M9.5 116L42 116M42 116L42 80.5M13 101L42 101M78 116L110.5 116M78 116L78 80.5M78 101L107 101M60 116.5L60 80.5M9.5 39.5L110.5 39.5M9.5 80.5L110.5 80.5M9.5 39.5L9.5 80.5M110.5 39.5L110.5 80.5M25.5 39.5L25.5 80.5M42 39.5L42 80.5M78 39.5L78 80.5M94.5 39.5L94.5 80.5M42 60L78 60" stroke="currentColor" fill="none" stroke-width="7.6" stroke-linecap="square" stroke-linejoin="round"/></svg><span class="lname"><b>Ìmọ̀ Hub</b><small>Prof. May Souza</small></span></a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn nj" id="nav-al" href="#aluno" data-go="aprenda" style="border-color:#ffffff70">Entrar</a><a class="btn g" href="#educacional" data-go="educacional" data-scroll="agendar">Aula experimental</a></div>
+</div></nav>
+
+<style>
+.hero{background:var(--pur);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,54px)}
+.hero p{color:#e6dcf3;font-size:clamp(17px,1.6vw,19px)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.pick a{display:block;text-decoration:none;border-radius:18px;padding:16px 18px;background:#ffffff14;border:2px solid #ffffff30}
+.pick a:hover{border-color:var(--grn)}
+.pick a.shop{background:#ffc928;border-color:#ffc928;color:#14101c}.pick a.shop span{color:#14101c;opacity:.85}
+body .pick a.shop,body.comp .pick a.shop,body.shop .pick a.shop{background:#ffc928;border-color:#ffc928;color:#14101c}
+body.shop .pick a{background:#ffffff59;border-color:#14101c30;color:#14101c}body.shop .pick a span{color:#14101c;opacity:.85}
+body.shop .pick a.shop{border-color:#14101c;box-shadow:0 6px 0 #14101c}
+
+.pick b{display:block;font:700 18px Lexend,sans-serif}
+.pick span{font-size:14px;color:#d9cdea}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1;max-height:320px}}
+@media(max-width:420px){.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band" id="topo"><div class="wrap">
+  <div>
+    <h1>Aquele que não sabe pode aprender. E a robótica ensina.</h1>
+    <p>Sou a Mayane Souza, professora de robótica em Salvador. Dou <b>aulas particulares a domicílio</b> em Salvador e Região Metropolitana, faço <b>parcerias com escolas</b> e preparo equipes para a OBR e a FIRST LEGO League. Quem já é meu aluno encontra aqui as aulas e os jogos para praticar. E a loja é aberta para todos.</p>
+    <div class="pick">
+      <a href="#educacional" data-go="educacional"><b>Robótica educacional</b><span>Aulas a domicílio e escolas</span></a>
+      <a href="#competitiva" data-go="competitiva"><b>Robótica competitiva</b><span>Equipes, OBR e FLL</span></a>
+      <a href="#aluno" data-go="aprenda"><b>Já sou aluno</b><span>Entrar na Área do aluno</span></a>
+      <a href="#loja" data-go="loja" class="shop"><b>Loja</b><span>Aberta para todos: vem às compras!</span></a>
+    </div>
+  </div>
+  <svg viewBox="0 0 600 440" role="img" aria-label="Ilustração de um robô seguindo a linha numa arena de resgate da OBR, com rampa, sala de resgate, obstáculo e um troféu">
+    <defs>
+      <linearGradient id="mat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f6"/><stop offset="1" stop-color="#d6dae1"/></linearGradient>
+      <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3be39a"/><stop offset="1" stop-color="#16a86a"/></linearGradient>
+      <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#e0a300"/></linearGradient>
+    </defs>
+    <circle cx="300" cy="200" r="190" fill="#ffffff10"/>
+    <polygon points="561.8,292.0 353.9,412.0 353.9,425.2 561.8,305.2" fill="#2a1247" /><polygon points="42.2,232.0 353.9,412.0 353.9,425.2 42.2,245.2" fill="#3a1d63" /><polygon points="250.0,112.0 561.8,292.0 353.9,412.0 42.2,232.0" fill="#eceae4" /><path d="M302.0 142.0 L94.1 262.0" fill="none" stroke="#cfcac0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M353.9 172.0 L146.1 292.0" fill="none" stroke="#cfcac0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M405.9 202.0 L198.0 322.0" fill="none" stroke="#cfcac0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M457.8 232.0 L250.0 352.0" fill="none" stroke="#cfcac0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M509.8 262.0 L302.0 382.0" fill="none" stroke="#cfcac0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M198.0 142.0 L509.8 322.0" fill="none" stroke="#cfcac0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M146.1 172.0 L457.8 352.0" fill="none" stroke="#cfcac0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M94.1 202.0 L405.9 382.0" fill="none" stroke="#cfcac0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M366.9 392.5 L325.3 368.5 L304.6 356.5 L304.6 356.5 L309.3 347.8 L304.1 344.8 L289.0 347.5 L273.9 350.2 L268.7 347.2 L273.4 338.5 L278.1 329.8 L272.9 326.8 L257.8 329.5 L242.7 332.2 L237.5 329.2 L242.2 320.5 L231.8 314.5 L281.2 286.0 L317.5 307.0 L353.9 286.0 L385.1 304.0 L452.6 265.0 L426.7 250.0" fill="none" stroke="#1b1724" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M260.4 298.0 L198.0 262.0" fill="none" stroke="#1b1724" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><polygon points="260.4,305.2 269.7,310.6 263.0,314.5 253.6,309.1" fill="#27b36a" /><polygon points="279.6,294.1 289.0,299.5 282.2,303.4 272.9,298.0" fill="#27b36a" /><path d="M338.3 295.0 L330.5 299.5" fill="none" stroke="#eceae4" stroke-width="10" stroke-linejoin="round" stroke-linecap="butt"/><polygon points="351.3,368.5 359.1,373.0 333.1,388.0 325.3,383.5" fill="#f0a23c" stroke="#1b1724" stroke-width="1.5" stroke-linejoin="round" /><polygon points="351.3,363.7 359.1,368.2 333.1,383.2 325.3,378.7" fill="#ffc06a" stroke="#1b1724" stroke-width="1.5" stroke-linejoin="round" /><ellipse cx="387.7" cy="383.5" rx="9" ry="5" fill="#ff8a1f" stroke="#1b1724" stroke-width="1.5"/><ellipse cx="218.8" cy="190.0" rx="9" ry="5" fill="#ff8a1f" stroke="#1b1724" stroke-width="1.5"/><path d="M216.2 161.5 L216.2 98.5" fill="none" stroke="#e07b00" stroke-width="9" stroke-linejoin="round" stroke-linecap="butt"/><path d="M216.2 161.5 L216.2 98.5" fill="none" stroke="#ff9b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/><path d="M299.4 209.5 L299.4 146.5" fill="none" stroke="#e07b00" stroke-width="9" stroke-linejoin="round" stroke-linecap="butt"/><path d="M299.4 209.5 L299.4 146.5" fill="none" stroke="#ff9b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/><path d="M346.1 182.5 L346.1 119.5" fill="none" stroke="#e07b00" stroke-width="9" stroke-linejoin="round" stroke-linecap="butt"/><path d="M346.1 182.5 L346.1 119.5" fill="none" stroke="#ff9b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/><polygon points="356.5,119.5 299.4,152.5 299.4,159.7 356.5,126.7" fill="#cfcac0" stroke="#1b1724" stroke-width="1.5" stroke-linejoin="round" /><polygon points="205.8,98.5 299.4,152.5 299.4,159.7 205.8,105.7" fill="#b9b3a8" stroke="#1b1724" stroke-width="1.5" stroke-linejoin="round" /><polygon points="263.0,65.5 356.5,119.5 299.4,152.5 205.8,98.5" fill="#f4f2ec" stroke="#1b1724" stroke-width="1.5" stroke-linejoin="round" /><path d="M327.9 136.0 L255.2 94.0 L226.6 110.5" fill="none" stroke="#1b1724" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><polygon points="304.6,149.5 398.1,266.5 304.6,212.5" fill="#b9b3a8" stroke="#1b1724" stroke-width="1.5" stroke-linejoin="round" /><polygon points="351.3,122.5 304.6,149.5 398.1,266.5 444.9,239.5" fill="#f4f2ec" stroke="#1b1724" stroke-width="1.5" stroke-linejoin="round" /><path d="M426.7 250.0 L333.1 133.0" fill="none" stroke="#1b1724" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><polygon points="156.5,166.0 260.4,226.0 146.1,292.0 42.2,232.0" fill="#f7f6f2" /><polygon points="156.5,166.0 260.4,226.0 260.4,206.8 156.5,146.8" fill="#c9ccd3" stroke="#1b1724" stroke-width="1.5" stroke-linejoin="round" /><polygon points="156.5,166.0 42.2,232.0 42.2,212.8 156.5,146.8" fill="#a9adb6" stroke="#1b1724" stroke-width="1.5" stroke-linejoin="round" /><polygon points="156.5,166.0 185.0,182.5 127.9,182.5" fill="#d1343b" stroke="#1b1724" stroke-width="1.2" stroke-linejoin="round" /><polygon points="42.2,232.0 70.7,248.5 70.7,215.5" fill="#27b36a" stroke="#1b1724" stroke-width="1.2" stroke-linejoin="round" /><ellipse cx="166.9" cy="214.6" rx="8" ry="3.5" fill="#00000025"/><circle cx="166.9" cy="208.6" r="7.5" fill="#e9ebef" stroke="#1b1724" stroke-width="1.5"/><circle cx="164.4" cy="206.1" r="2" fill="#fff" opacity=".8"/><ellipse cx="156.5" cy="250.6" rx="8" ry="3.5" fill="#00000025"/><circle cx="156.5" cy="244.6" r="7.5" fill="#c9ccd3" stroke="#1b1724" stroke-width="1.5"/><circle cx="154.0" cy="242.1" r="2" fill="#fff" opacity=".8"/><ellipse cx="109.7" cy="235.6" rx="8" ry="3.5" fill="#00000025"/><circle cx="109.7" cy="229.6" r="7.5" fill="#1b1724" stroke="#1b1724" stroke-width="1.5"/><circle cx="107.2" cy="227.1" r="2" fill="#fff" opacity=".8"/><polygon points="260.4,226.0 208.4,256.0 208.4,236.8 260.4,206.8" fill="#dfe1e6" stroke="#1b1724" stroke-width="1.5" stroke-linejoin="round" /><polygon points="187.6,268.0 146.1,292.0 146.1,272.8 187.6,248.8" fill="#dfe1e6" stroke="#1b1724" stroke-width="1.5" stroke-linejoin="round" /><path d="M208.4 256.0 L187.6 268.0" fill="none" stroke="#b8bcc4" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/><polygon points="42.2,232.0 146.1,292.0 146.1,272.8 42.2,212.8" fill="#eef0f3" stroke="#1b1724" stroke-width="1.5" stroke-linejoin="round" /><path d="M190.83270440699363 275.5V311.5a15 7.5 0 0 0 30 0V275.5" fill="#d8b780" stroke="#1b1724" stroke-width="1.5"/><ellipse cx="205.83270440699363" cy="275.5" rx="15" ry="7.5" fill="#ecd3a3" stroke="#1b1724" stroke-width="1.5"/><g transform="translate(373.1 222.0) scale(.34)">      <rect x="-6" y="120" width="56" height="72" rx="16" fill="#1b1724"/><rect x="176" y="120" width="56" height="72" rx="16" fill="#1b1724"/>
+      <rect x="6" y="132" width="10" height="48" rx="4" fill="#3d3848"/><rect x="210" y="132" width="10" height="48" rx="4" fill="#3d3848"/>
+      <rect x="22" y="70" width="182" height="116" rx="18" fill="url(#bd)"/>
+      <rect x="22" y="70" width="182" height="20" rx="10" fill="#6cefb6"/>
+      <rect x="58" y="96" width="110" height="58" rx="8" fill="#f1f3f6"/>
+      <rect x="68" y="104" width="90" height="34" rx="4" fill="#1b1724"/>
+      <path d="M80 126 l12 -10 12 8 14 -12 14 6 14 -8" fill="none" stroke="#2fd38a" stroke-width="3"/>
+      <circle cx="113" cy="146" r="5" fill="#8b5cd6"/>
+      <rect x="62" y="6" width="102" height="60" rx="16" fill="#1b1724"/>
+      <circle cx="94" cy="36" r="15" fill="#b393ea"/><circle cx="132" cy="36" r="15" fill="#b393ea"/>
+      <circle cx="98" cy="32" r="6" fill="#1b1724"/><circle cx="136" cy="32" r="6" fill="#1b1724"/>
+      <circle cx="100" cy="30" r="2" fill="#fff"/><circle cx="138" cy="30" r="2" fill="#fff"/>
+      <rect x="109" y="-22" width="8" height="28" fill="#1b1724"/><circle cx="113" cy="-24" r="9" fill="#2fd38a"/>
+      <path d="M204 104 L252 82 L262 98" fill="none" stroke="#1b1724" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+    <g transform="translate(478 18) scale(.55)">
+      <ellipse cx="60" cy="204" rx="60" ry="9" fill="#00000030"/>
+      <rect x="22" y="166" width="76" height="34" rx="5" fill="#1b1724"/>
+      <rect x="44" y="120" width="32" height="48" fill="url(#au)"/>
+      <path d="M8 10 Q 8 104 60 120 Q 112 104 112 10 Z" fill="url(#au)"/>
+      <path d="M8 22 Q -24 24 -10 62 Q 0 82 22 84" fill="none" stroke="#e0a300" stroke-width="10"/>
+      <path d="M112 22 Q 144 24 130 62 Q 120 82 98 84" fill="none" stroke="#e0a300" stroke-width="10"/>
+      <path d="M30 18 Q 30 84 56 104" fill="none" stroke="#fff3c4" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+      <path d="M60 38 l9 18 20 3 -15 14 4 20 -18 -10 -18 10 4 -20 -15 -14 20 -3z" fill="#fff6d6"/>
+    </g>
+    
+    <g fill="#ffffff" opacity=".9">
+      <circle cx="70" cy="110" r="26"/><circle cx="70" cy="110" r="10" fill="#5a2d91"/>
+      <g transform="translate(70 110)"><rect x="-6" y="-36" width="12" height="14" rx="2"/><rect x="-6" y="22" width="12" height="14" rx="2"/><rect x="-36" y="-6" width="14" height="12" rx="2"/><rect x="22" y="-6" width="14" height="12" rx="2"/><g transform="rotate(45)"><rect x="-6" y="-36" width="12" height="14" rx="2"/><rect x="-6" y="22" width="12" height="14" rx="2"/><rect x="-36" y="-6" width="14" height="12" rx="2"/><rect x="22" y="-6" width="14" height="12" rx="2"/></g></g>
+      <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".6">
+        <path d="M106 110H136L156 90H186"/><path d="M70 74V54L86 38H140"/><path d="M98 132H122L136 146H172"/><path d="M46 84L34 72V42"/><path d="M104 96L118 82H130"/>
+        <circle cx="191" cy="90" r="5"/><circle cx="145" cy="38" r="5"/><circle cx="177" cy="146" r="5"/><circle cx="34" cy="37" r="5"/><circle cx="135" cy="82" r="5"/>
+      </g>
+      <g fill="#ffffff" opacity=".6"><circle cx="156" cy="90" r="2.5"/><circle cx="86" cy="38" r="2.5"/><circle cx="136" cy="146" r="2.5"/><circle cx="34" cy="72" r="2.5"/></g>
+    </g>
+  </svg>
+</div></header>
+
+<style>
+.tabbar{position:sticky;top:64px;z-index:4;background:var(--gray);padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+.tabs{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:var(--bg);padding:6px;border-radius:999px}
+.tabs button{min-height:48px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:700 16px Lexend,sans-serif;cursor:pointer;padding:0 12px}
+.tabs button[aria-selected=true]{background:var(--pur);color:#fff}
+.tabs button:not([aria-selected=true]):hover{background:var(--gray)}
+@media(max-width:600px){.tabs{grid-template-columns:auto auto auto auto auto;gap:2px;padding:4px}.tabs button{font-size:12.5px;padding:0 7px}.tabs .lg{display:none}}
+[role=tabpanel][hidden]{display:none}
+</style>
+<div class="tabbar"><div class="tabs" role="tablist" aria-label="Formas de trabalho">
+  <button role="tab" id="t-educacional" aria-controls="educacional" aria-selected="true"><span class="lg">Robótica </span>educacional</button>
+  <button role="tab" id="t-competitiva" aria-controls="competitiva" aria-selected="false"><span class="lg">Robótica </span>competitiva</button>
+  <button role="tab" id="t-aprenda" aria-controls="aprenda" aria-selected="false">Área do aluno</button>
+  <button role="tab" id="t-pratique" aria-controls="pratique" aria-selected="false">Pratique</button>
+  <button role="tab" id="t-loja" aria-controls="loja" aria-selected="false">Loja</button>
+</div></div>
+
+<style>
+.lead2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--gray);border-radius:20px;padding:24px}
+.card .k{display:inline-block;font:700 13px Lexend,sans-serif;color:#fff;background:var(--pur);border-radius:8px;padding:4px 10px;margin-bottom:12px}
+.card p,.card ul{color:var(--soft);margin:0}
+.card ul{padding-left:20px}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{background:var(--gray);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+.skills span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grn);margin-right:8px;vertical-align:middle}
+.ex{font-size:14px;color:var(--soft);margin-top:12px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.lead2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section role="tabpanel" id="educacional" aria-labelledby="t-educacional">
+  <div class="band"><div class="wrap">
+    <div class="lead2">
+      <div>
+        <h2>Robótica educacional</h2>
+        <p>Nas aulas, as crianças aprendem fazendo: montam, programam, testam e corrigem. As aulas particulares são <b>a domicílio</b>: eu vou até a casa do aluno, no horário combinado com a família.</p>
+        <a class="btn g" href="#agendar">Agendar aula experimental</a>
+      </div>
+      <div>
+        <h3>O que os alunos desenvolvem</h3>
+        <div class="skills" id="skills"></div>
+      </div>
+    </div>
+<style>
+.base5{margin:clamp(28px,4vw,44px) 0;background:var(--gray);border-radius:26px;padding:clamp(20px,3vw,32px)}
+.base5-head{max-width:760px}.base5-head h3{margin:0 0 8px}.base5-head p{margin:0}
+.base5 ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.base5 li{background:var(--bg);border-radius:18px;padding:16px;display:grid;gap:6px;align-content:start}
+.base5 li b{font-family:Lexend,sans-serif;font-size:17px}.base5 li>span:last-child{font-size:14px;color:var(--soft);line-height:1.45}
+.b5i{width:48px;height:48px;border-radius:14px;background:var(--pur);color:var(--grn);display:grid;place-items:center}.b5i svg{width:30px;height:30px}
+@media(max-width:980px){.base5 ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.base5 ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <div class="base5">
+      <div class="base5-head"><h3>A base de tudo: aprender na prática</h3><p>Na robótica educacional, os alunos aprendem os princípios de <b>engenharia, computação, matemática, física e elétrica</b>. Essa é a base primordial para que eles entendam cada conceito colocando a mão na massa: montando, programando, testando e melhorando.</p></div>
+      <ul><li><span class="b5i"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38h36M10 38L24 12l14 26M17 25h14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="12" r="3.5" fill="currentColor"/></svg></span><b>Engenharia</b><span>Projetar, montar e testar estruturas e mecanismos que funcionam de verdade.</span></li><li><span class="b5i"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 17l-4 4 4 4M30 17l4 4-4 4M16 40h16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Computação</b><span>Criar algoritmos e programar o robô passo a passo, com lógica e sequência.</span></li><li><span class="b5i"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14h12M16 8v12M28 14h12M10 34l10-10M20 34L10 24M28 30h12M28 38h12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Matemática</b><span>Medir, contar, calcular ângulos, distâncias e relações entre engrenagens.</span></li><li><span class="b5i"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="30" r="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 42h12M30 42h12M37 24l5 6-5 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Física</b><span>Entender força, movimento, velocidade e equilíbrio nas montagens.</span></li><li><span class="b5i"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 5L13 27h10l-3 16 15-23H25z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Elétrica</b><span>Conhecer circuitos, energia, motores, sensores e como tudo se conecta.</span></li></ul>
+    </div>
+<style>
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.path{background:var(--gray);border-radius:24px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:10px}
+.path .k{align-self:flex-start;font:700 13px Lexend,sans-serif;color:#fff;background:var(--pur);border-radius:8px;padding:4px 10px}
+.path h3{margin:0}.path p{margin:0}
+.path ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.path .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.path.me{background:var(--pur);color:#fff}.path.me .k{background:var(--grn);color:#14101c}.path.me p,.path.me li{color:#e3d8f1}
+.path.me .btn.o{border-color:#ffffff60;color:#fff}
+.paths-h{margin:clamp(28px,4vw,44px) 0 14px}
+@media(max-width:900px){.paths{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <h3 class="paths-h">Como posso te atender</h3>
+    <div class="paths">
+      <article class="path"><span class="k">Famílias</span><h3>Aulas particulares a domicílio</h3><p>A aula acontece na sua casa, no ritmo do aluno.</p><ul><li>Atendimento a domicílio em Salvador e Região Metropolitana, como Camaçari e Dias d'Ávila</li><li>Fora de Salvador, dias e deslocamento são combinados antes, pelo WhatsApp</li><li>Horário combinado com a família</li><li>Primeiro encontro com aula experimental</li></ul><div class="acts"><a class="btn g" href="#agendar">Agendar aula experimental</a><a class="btn o" href="https://wa.me/5571986802224?text=Ol%C3%A1%2C%20Prof.%20Mayane%21%20Quero%20saber%20sobre%20as%20aulas%20particulares%20de%20rob%C3%B3tica%20a%20domic%C3%ADlio." target="_blank" rel="noopener">Tirar dúvidas</a></div></article>
+      <article class="path"><span class="k">Escolas</span><h3>Parcerias com escolas</h3><p>Robótica dentro da escola, do jeito que fizer sentido para a sua proposta.</p><ul><li>Aulas de robótica para as turmas</li><li>Oficinas e eventos</li><li>Formação de equipes para OBR e FLL</li><li>Reunião para montar o projeto juntos</li></ul><div class="acts"><a class="btn g" href="https://wa.me/5571986802224?text=Ol%C3%A1%2C%20Prof.%20Mayane%21%20Falo%20em%20nome%20de%20uma%20escola%20e%20quero%20conversar%20sobre%20uma%20parceria%20de%20rob%C3%B3tica." target="_blank" rel="noopener">Agendar uma conversa</a></div></article>
+      <article class="path me"><span class="k">Já é aluno</span><h3>Área do aluno</h3><p>Para as famílias matriculadas: continue aprendendo entre uma aula e outra.</p><ul><li><b>Login da família:</b> e-mail e senha, sem precisar de código</li><li><b>Aulas</b> com quiz, <b>jogos</b> de alunos e <b>materiais</b></li><li><b>Meu progresso</b> e <b>recados</b> da professora</li></ul><div class="acts"><a class="btn g" href="#aluno" data-go="aprenda">Entrar</a><a class="btn o" href="#pratique" data-go="pratique">Pratique</a></div></article>
+    </div>
+  </div></div>
+
+<style>
+#agendar{background:var(--pur2);color:#fff}
+#agendar .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+#agendar p{color:#ddd0ee}
+.how{display:grid;gap:12px;margin-top:20px}
+.how div{display:flex;gap:14px;align-items:flex-start}
+.how b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--grn);color:#14101c;display:grid;place-items:center;font-family:Lexend,sans-serif}
+form{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--gray);border:2px solid transparent;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--pur);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;background:var(--gray);border-radius:999px;padding:0 16px;min-height:44px;font-weight:600;cursor:pointer}
+.chips input{width:18px;height:18px;min-height:0;accent-color:var(--pur)}
+.msg{font-size:14px;color:var(--soft);margin:0}
+#err{color:#c0262d;font-weight:600}
+@media(max-width:820px){#agendar .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="band" id="agendar"><div class="wrap">
+    <div>
+      <h2>Agende uma aula experimental</h2>
+      <p>As aulas particulares são a domicílio, em Salvador e Região Metropolitana. Para Camaçari, Dias d'Ávila e outras cidades da região, a gente combina antes os dias e o deslocamento. Preencha os dados e envie direto para o meu WhatsApp. Eu respondo para combinar o dia e o horário na sua casa.</p>
+      <div class="how">
+        <div><b>1</b><span>Preencha o formulário ao lado.</span></div>
+        <div><b>2</b><span>Toque em enviar: o WhatsApp abre com a mensagem pronta.</span></div>
+        <div><b>3</b><span>Combinamos o melhor horário para a aula.</span></div>
+      </div>
+      <p style="margin-top:20px">Prefere chamar direto? WhatsApp (71) 98680-2224</p>
+    </div>
+    <form id="f" novalidate>
+      <label>Nome do responsável<input id="resp" autocomplete="name" required></label>
+      <label>Nome do aluno<input id="aluno" required></label>
+      <label>Idade do aluno<input id="idade" inputmode="numeric" maxlength="2"></label>
+      <label>Bairro e cidade (onde será a aula)<input id="bairro" placeholder="Ex.: Itapuã, Salvador"></label>
+      <div class="full"><span style="font-weight:600;font-size:15px">Melhor período</span>
+        <div class="chips" style="margin-top:6px">
+          <label><input type="checkbox" id="p-manha" value="manhã">Manhã</label>
+          <label><input type="checkbox" id="p-tarde" value="tarde">Tarde</label>
+          <label><input type="checkbox" id="p-noite" value="noite">Noite</label>
+          <label><input type="checkbox" id="p-sab" value="sábado">Sábado</label>
+        </div>
+      </div>
+      <label class="full">Já teve contato com robótica?
+        <select id="exp"><option value="">Escolha</option><option>Nunca</option><option>Um pouco</option><option>Já faz aulas</option></select>
+      </label>
+      <label class="full">Mensagem (opcional)<textarea id="obs"></textarea></label>
+      <p id="err" class="full msg" hidden>Preencha o nome do responsável e do aluno.</p>
+      <a class="btn g full" id="send" href="https://wa.me/5571986802224" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <p class="msg full">O pedido só é enviado quando você confirma a mensagem no WhatsApp.</p>
+    </form>
+  </div></div>
+</section>
+
+<style>
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.win{border-radius:22px;padding:28px;background:var(--pur);color:#fff}
+.win h3{color:var(--grn)}
+.win p{color:#e3d8f1}
+.big{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 12px}
+.medal{flex:1 1 140px;border-radius:16px;padding:16px;background:#ffffff14}
+.medal b{display:block;font:800 clamp(28px,3.8vw,40px)/1 Lexend,sans-serif;color:var(--grn)}
+.medal span{font-size:15px}
+.trail{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.trail i{font-style:normal;padding:6px 12px;border-radius:999px;background:#ffffff18}
+.trail .on{background:var(--grn);color:#14101c}
+.compgray{background:var(--gray)}
+@media(max-width:820px){.wins{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section role="tabpanel" id="competitiva" aria-labelledby="t-competitiva" hidden>
+  <div class="band"><div class="wrap">
+    <h2>Robótica competitiva</h2>
+    <p>Preparo equipes para campeonatos, da montagem do robô à apresentação para os juízes. O robô conta, mas o projeto, o trabalho em equipe e a forma de explicar também.</p>
+    <div class="cards" id="compCards"></div>
+  </div></div>
+  <div class="band compgray"><div class="wrap">
+    <h2>Conquistas das minhas equipes</h2>
+    <div class="wins">
+      <article class="win">
+        <h3>FLL Explore</h3>
+        <div class="big">
+          <div class="medal"><b>1º</b><span>lugar na etapa regional</span></div>
+          <div class="medal"><b>3º</b><span>lugar na etapa regional</span></div>
+        </div>
+        <p>Duas equipes na etapa regional, as duas no ranking e as duas classificadas para a etapa nacional.</p>
+        <div class="trail"><i>Regional</i><i>→</i><i>2 vagas na Nacional</i><i>→</i><i class="on">Coding Award</i></div>
+      </article>
+      <article class="win">
+        <h3>FLL Challenge</h3>
+        <div class="big">
+          <div class="medal"><b>Campeã</b><span>em Design do Robô</span></div>
+          <div class="medal"><b>Suplente</b><span>vaga de suplência para a etapa nacional</span></div>
+        </div>
+        <p>A equipe foi premiada pelo projeto e pela engenharia do robô e garantiu vaga de suplência para a nacional.</p>
+        <div class="trail"><i>Regional</i><i>→</i><i class="on">Design do Robô</i><i>→</i><i>Suplência na Nacional</i></div>
+      </article>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+    <div><h2 style="margin:0">Quer formar uma equipe?</h2><p style="margin:.4em 0 0;color:var(--soft)">Escolas, famílias e patrocinadores: vamos conversar.</p></div>
+    <a class="btn g" href="https://wa.me/5571986802224?text=Ol%C3%A1%2C%20Prof.%20Mayane!%20Quero%20conversar%20sobre%20rob%C3%B3tica%20competitiva." target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div></div>
+</section>
+<style>
+.gpick{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.gpick button{min-height:52px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Lexend,sans-serif;cursor:pointer}
+.gpick button[aria-pressed=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.game{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);grid-template-areas:"b h" "b p" "b c";gap:14px clamp(20px,3vw,44px);align-items:start;margin-top:16px}
+.gh{grid-area:h}.gp{grid-area:p}.gb{grid-area:b}.gc{grid-area:c}
+.lvls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.lvls button{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Lexend,sans-serif;cursor:pointer}
+.lvls button.on{border-color:var(--pur);background:var(--pur);color:#fff}
+.lvls button.ok:not(.on){border-color:var(--grn-ink);color:var(--grn-ink)}
+.gtitle{font:700 22px Lexend,sans-serif;margin:0 0 4px}
+.hint{color:var(--soft);margin:0}
+.pal{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tile{width:64px;height:64px;border:0;border-radius:14px;background:#5a2d91;cursor:grab;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:inset 0 -5px 0 #0000002e}
+.tile svg{width:34px;height:34px}
+.tile.sel{outline:4px solid var(--grn);outline-offset:2px}
+.palhelp{font-size:14px;color:var(--soft);margin:8px 0 0}
+.board{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-radius:18px;overflow:hidden;background:var(--gray);touch-action:manipulation}
+.cell{aspect-ratio:1;box-shadow:inset 0 0 0 2px var(--bg);display:grid;place-items:center;position:relative}
+.cell.w{background:#8c8f99;box-shadow:inset 0 0 0 2px var(--bg),inset 0 -6px 0 2px #6d707a}
+.cell.g{background:color-mix(in srgb,var(--grn) 30%,var(--gray))}
+.cell.g>svg{width:62%}
+.cell.t{background:color-mix(in srgb,var(--pur) 14%,var(--gray))}
+.cell.miss{box-shadow:inset 0 0 0 4px #d1343b}
+.cell.hov{background:color-mix(in srgb,var(--grn) 40%,var(--gray))}
+.arr{position:absolute;inset:12%;border-radius:10px;background:#5a2d91cc;display:grid;place-items:center;touch-action:none;cursor:grab;z-index:1}
+.arr svg{width:70%;height:70%}
+.bot{position:absolute;width:calc(100% / var(--n));aspect-ratio:1;display:grid;place-items:center;transition:left .35s,top .35s;pointer-events:none;z-index:2}
+.bot svg{width:78%;transition:transform .3s}
+.bot.crash svg{animation:shake .45s}
+@keyframes shake{25%{translate:-4px 0}50%{translate:4px 0}75%{translate:-3px 0}}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+#gmsg{min-height:28px;font-weight:700;margin:12px 0 0}
+#gmsg.good,#qfb.good{color:var(--grn-ink)}#gmsg.bad,#qfb.bad{color:#d1343b}
+.cnt{color:var(--soft);font-size:15px;margin:6px 0 0}
+button:disabled{opacity:.5;cursor:not-allowed}
+.ghost{position:fixed;z-index:50;pointer-events:none;opacity:.92;transform:translate(-50%,-50%) scale(1.1);box-shadow:0 10px 24px #0000004d}
+.quiz{max-width:720px;background:var(--gray);border-radius:24px;padding:clamp(20px,3vw,34px);margin-top:16px}
+.qbar{height:10px;border-radius:99px;background:var(--bg);overflow:hidden;margin:8px 0 18px}
+.qbar i{display:block;height:100%;background:var(--grn);border-radius:99px;transition:width .3s}
+.qn{font-weight:600;color:var(--soft);font-size:15px}
+.qq{font:700 clamp(20px,2.6vw,26px)/1.25 Lexend,sans-serif;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:56px;text-align:left;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--pur)}
+.opts button.right{border-color:var(--grn-ink);background:color-mix(in srgb,var(--grn) 22%,var(--bg))}
+.opts button.wrong{border-color:#d1343b;background:color-mix(in srgb,#d1343b 12%,var(--bg))}
+.opts button:disabled{opacity:1;cursor:default}
+#qfb{font-weight:700;min-height:26px;margin:14px 0 4px}
+.qend{text-align:center;padding:10px 0}
+.qend b{display:block;font:800 clamp(44px,8vw,64px)/1 Lexend,sans-serif;color:var(--pur)}
+.soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.soon div{border:2px dashed var(--line);border-radius:18px;padding:20px;color:var(--soft)}
+.soon b{display:block;color:var(--ink);font:700 17px Lexend,sans-serif;margin-bottom:4px}
+@media(max-width:860px){.game{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "b" "c"}.soon{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+[hidden]{display:none!important}
+.subs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.subs button{min-height:52px;padding:0 22px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Lexend,sans-serif;cursor:pointer}
+.subs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.aulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;align-items:start}
+.aula{background:var(--gray);border-radius:20px;overflow:hidden}
+.aula summary{list-style:none;display:flex;gap:16px;align-items:center;padding:18px 20px;cursor:pointer;min-height:44px}
+.aula summary::-webkit-details-marker{display:none}
+.aula summary::after{content:"+";margin-left:auto;font:700 26px Lexend,sans-serif;color:var(--soft)}
+.aula[open] summary::after{content:"−"}
+.aula summary b{display:block;font:700 18px/1.2 Lexend,sans-serif}
+.aula summary small{color:var(--soft);font-size:14px}
+.ai{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+.ai svg{width:32px;height:32px}
+.ab{padding:0 20px 20px 92px}
+.ab ul{padding-left:20px;margin:0 0 1em}.ab li{margin-bottom:6px}
+.exp{background:var(--bg);border-radius:14px;padding:14px 16px;margin:0}
+.exp b{color:var(--grn-ink)}
+.sample{font-size:14px;color:var(--soft);margin-top:14px}
+.mq{margin-top:18px;border-top:2px dashed var(--line);padding-top:16px}
+.mq h4{font:700 18px Lexend,sans-serif;margin:0 0 4px}
+.mq .qq{font-size:18px;margin-bottom:12px}
+.mq .opts button{min-height:48px;font-size:15px}
+.mq .fb{font-weight:700;min-height:24px;margin:12px 0 8px}
+.mq .fb.good{color:var(--grn-ink)}.mq .fb.bad{color:#d1343b}
+.mq .res{font:800 40px/1 Lexend,sans-serif;color:var(--pur);margin:6px 0}
+.mats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.mh{font-size:clamp(20px,2.4vw,26px);margin:26px 0 0}.mhp{color:var(--soft);margin:6px 0 0}
+.mat{position:relative;background:var(--gray);border-radius:20px;padding:20px}
+.mat svg{width:120px;height:90px;display:block;margin-bottom:8px}
+.mat h3{font-size:19px;margin:0 0 6px}.mat p{color:var(--soft);margin:0;font-size:15px}
+.mtag{position:absolute;top:16px;right:16px;font:700 12px Lexend,sans-serif;background:var(--bg);border-radius:999px;padding:4px 10px;color:var(--soft)}
+@media(max-width:860px){.mats{grid-template-columns:minmax(0,1fr)}}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.acc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--pur2);color:#fff;border-radius:20px;padding:18px 20px}
+.acc p{margin:0}.acc.ok{background:color-mix(in srgb,var(--grn) 25%,var(--bg));color:var(--ink)}
+.acc .btn.o{color:inherit}
+.accf{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 280px;max-width:460px}
+.accf input{flex:1 1 160px;min-height:48px;font:16px Inter,sans-serif;border-radius:12px;border:2px solid transparent;padding:0 14px;background:var(--bg);color:var(--ink)}
+.accf input:focus{border-color:var(--grn);outline:none}
+.accmsg{flex-basis:100%;font-weight:600;min-height:0}
+.acc .accmsg:empty{display:none}
+.accf{background:none;padding:0;border-radius:0;color:inherit}
+.lhead .lockbox p{color:#1b1724}.lhead .lockbox .accmsg{color:#c0262d}.lhead .lockbox .lk{color:#5a2d91}
+.gen .fl{display:block;font-weight:600;margin:6px 0}
+.gen select{width:100%;min-height:48px;font:16px Inter,sans-serif;border-radius:12px;border:2px solid #dde0e6;padding:0 12px;background:#fff;color:#1b1724;margin-bottom:12px}
+.out{margin-top:18px;border-top:2px dashed #dde0e6;padding-top:16px}
+.lhead .out .code{font:800 clamp(26px,4vw,36px)/1.1 Lexend,sans-serif;letter-spacing:.04em;color:#5a2d91;margin:0 0 4px;user-select:all}
+.lhead .out #codev{color:#5b5f6b;margin:0 0 12px}
+.lhead .lockbox .btn.o{color:#1b1724;border-color:#dde0e6}
+.lhead .lockbox .accmsg{min-height:0}
+.profinfo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.lhead .lockbox #cpmsg{color:#0f8a55}
+.hl{list-style:none;padding:0;margin:0;display:grid;gap:8px}.hl li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:var(--gray);border-radius:12px;padding:12px 16px}
+.hl b{font-family:Lexend,sans-serif;letter-spacing:.03em}.hl .venc{color:#d1343b}
+.tips{background:var(--gray);border-radius:20px;padding:22px}.tips ul{padding-left:20px;margin:0}.tips li{margin-bottom:8px}
+@media(max-width:860px){.profinfo{grid-template-columns:minmax(0,1fr)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lcard.locked .go{color:var(--soft);gap:6px}
+.lcard.locked{background:color-mix(in srgb,var(--gray) 70%,var(--bg))}
+.lockbox{background:#fff;color:#1b1724;border-radius:26px;padding:clamp(20px,3vw,30px)}
+.lockbox .lk{font:700 20px Lexend,sans-serif;display:flex;gap:8px;align-items:center;color:#5a2d91}
+.lockbox .accf input{background:#eef0f3;color:#1b1724}
+.lockbox .accmsg{color:#c0262d;margin-top:8px}
+.lkfoot{font-size:15px;margin:14px 0 0}.lkfoot a{color:#5a2d91;font-weight:700}
+.lgrid .acc .accmsg{color:#ffd9dc}
+.lcard{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;background:var(--gray);border-radius:20px;padding:20px;text-decoration:none;border:2px solid transparent;transition:border-color .2s}
+.lcard:hover{border-color:var(--pur)}
+.lt{flex:1 1 200px}.lt b{display:block;font:700 19px/1.2 Lexend,sans-serif}.lt small{display:block;color:var(--soft);font-size:14px;margin:4px 0 6px}.lt span{color:var(--soft);font-size:15px}
+.go{margin-left:auto;align-self:flex-end;font:700 15px Lexend,sans-serif;color:var(--pur);white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.lhead{background:var(--pur);color:#fff}
+.lhead .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lhead h2{font-size:clamp(34px,5vw,52px)}.lhead p{color:#e6dcf3}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;color:#fff}
+.lnum{font-weight:600;margin:2px 0 10px}
+.lart,.lpic{background:#f4f1fa;color:#1b1724;border-radius:26px;padding:14px}
+.lart svg,.lpic svg{display:block;width:100%;height:auto}
+.lsec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(22px,3vw,40px) 0;border-bottom:1px solid var(--line)}
+.lsec.alt .lpic{order:-1}.lsec.noart{grid-template-columns:minmax(0,1fr)}
+.ltext h3{font-size:clamp(24px,3vw,32px)}.ltext ul,.ltext ol{padding-left:22px;margin:0 0 1em}.ltext li{margin-bottom:8px}
+.lexp{background:var(--pur2);color:#fff;border-radius:24px;padding:clamp(20px,3vw,32px);margin:36px 0}
+.lexp h3{color:var(--grn);font-size:26px}.lexp p{margin:0;color:#ece4f7}
+#lq{background:var(--gray);border-radius:24px;padding:clamp(20px,3vw,34px);border-top:0;margin:0}
+#lq h3{font-size:clamp(24px,3vw,32px)}
+.lnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px}
+.lnav .btn{height:auto;min-height:48px;padding-block:10px;text-align:center}
+@media(max-width:860px){.lgrid{grid-template-columns:minmax(0,1fr)}.lhead .wrap,.lsec{grid-template-columns:minmax(0,1fr)}.lsec.alt .lpic{order:0}}
+@media(max-width:860px){.aulas{grid-template-columns:minmax(0,1fr)}.ab{padding:0 20px 20px}}
+</style>
+<style>
+.al-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
+.al-head p{margin:0 0 8px}
+.al-user{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.al-user .btn{min-height:44px}
+.al-demo{background:#fff4d6;color:#4a3500;border-radius:14px;padding:10px 14px;margin:12px 0;max-width:none}
+.al-tabs{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
+.al-tabs button{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Lexend,sans-serif;cursor:pointer}
+.al-tabs button[aria-pressed=true]{background:var(--pur);border-color:var(--pur);color:#14101c}
+.al-card{background:var(--gray);border-radius:22px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr)!important;gap:12px;max-width:640px;align-items:start}
+.al-card .btn{align-self:start;height:auto}
+.al-card h3{margin:0}.al-card p{margin:0}
+.al-card label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.al-card input{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:16px Inter,sans-serif;width:100%}
+.al-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.al-ok{grid-template-columns:auto minmax(0,1fr)!important;align-items:start;font-weight:400!important;font-size:14px!important;line-height:1.5}
+.al-ok input{width:22px;min-height:22px;height:22px;margin-top:2px}
+.al-card .btn{justify-self:start}
+.al-login{max-width:420px;gap:10px;padding:clamp(18px,2.6vw,24px)}
+.al-login input{min-height:46px}
+.al-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:4px}
+.al-row .btn{min-height:44px;padding:0 22px;font-size:15px}
+.al-row .al-link{min-height:44px;padding:0}
+.al-login .al-msg:empty{display:none}
+.al-login .al-hint{border-top:1px solid var(--line);padding-top:10px}
+.al-google{display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;border-radius:999px;border:2px solid #dadce0;background:#fff;color:#1f1f1f;font:600 16px Inter,sans-serif;cursor:pointer;padding:0 20px;width:100%}
+.al-google:hover{background:#f6f8fc}.al-g{width:20px;height:20px;flex:none}
+.al-ou{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;margin:2px 0!important}.al-ou::before,.al-ou::after{content:"";flex:1;height:1px;background:var(--line)}
+#pf-login .al-google{margin-top:4px}
+.al-aviso{background:#fff4d6;color:#4a3500;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5}
+.al-aviso a{color:#4a3500;font-weight:700}
+.al-msg{font-weight:700;min-height:22px}
+.al-hint{color:var(--soft);font-size:14px}
+.al-link{background:none;border:0;color:var(--ink);text-decoration:underline;font:600 15px Inter,sans-serif;cursor:pointer;justify-self:start;padding:6px 0;min-height:44px}
+.al-acts{display:flex;flex-wrap:wrap;gap:10px}
+#al-in{margin-top:18px}
+.al-prog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.al-prog .al-card{max-width:none}
+.al-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.al-list li{display:flex;justify-content:space-between;gap:12px;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px}.al-list li b{text-align:right}
+.al-rec{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:760px}
+.al-rec li{background:var(--gray);border-radius:16px;padding:14px 16px;display:grid;gap:4px}.al-rec small{color:var(--soft);font-weight:600}.al-rec p{margin:0;white-space:pre-wrap}.al-rec .btn{justify-self:start;min-height:40px}
+.pf-tw{overflow-x:auto;border:2px solid var(--line);border-radius:16px;margin-top:12px}
+.pf-t{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+.pf-t th{background:var(--gray);text-align:left;padding:10px 12px;font:700 13px Lexend,sans-serif;white-space:nowrap}
+.pf-t td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.pf-act{display:flex;gap:6px;flex-wrap:wrap}.pf-act .btn{min-height:40px;padding:0 14px;font-size:14px}
+.pf-st{display:inline-block;border-radius:999px;padding:3px 10px;font:700 12px Lexend,sans-serif;background:#eef0f3;color:#1b1724}
+.pf-st.pendente{background:#fff4d6;color:#6b4c00}.pf-st.aprovado{background:#dff7ea;color:#0d4f33}.pf-st.bloqueado{background:#ffe3e0;color:#7a1712}
+.pf-rec{display:grid;gap:10px;max-width:760px;margin-top:12px}.pf-rec textarea{border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;font:16px Inter,sans-serif}.pf-rec .btn{justify-self:start}
+.pf-subs button span{font-weight:800}
+#pf-login{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}.pf-rec{grid-template-columns:minmax(0,1fr)!important;padding:0!important;background:none!important}#pf-login input{min-height:48px}
+@media(max-width:700px){.al-2,.al-prog{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section role="tabpanel" id="aprenda" aria-labelledby="t-aprenda" hidden>
+  <div class="band"><div class="wrap">
+    <div class="al-head"><div><h2>Área do aluno</h2><p>Aulas, jogos, materiais e recados para os alunos do Ìmọ̀ Hub. Entre com o e-mail e a senha cadastrados pela família.</p></div><div class="al-user" id="al-user"></div></div>
+    <p class="al-demo" id="al-demo" hidden><b>Modo demonstração:</b> o login ainda não está ligado ao servidor. Tudo o que você fizer aqui fica salvo só neste aparelho, para testar.</p>
+    <div id="al-out"></div>
+    <div id="al-wait" hidden></div>
+    <div id="al-in" hidden>
+      <div class="subs" role="tablist" aria-label="Área do aluno">
+        <button role="tab" data-sub="aulas" aria-selected="true">Aulas</button>
+        <button role="tab" data-sub="jogos" aria-selected="false">Jogos</button>
+        <button role="tab" data-sub="prog" aria-selected="false">Meu progresso</button>
+        <button role="tab" data-sub="materiais" aria-selected="false">Materiais</button>
+        <button role="tab" data-sub="recados" aria-selected="false" id="sb-recados">Recados</button>
+      </div>
+      <div id="s-aulas" class="lgrid"></div>
+      <div id="s-jogos" hidden><h3 class="mh">Construa a ponte</h3><p class="mhp">Monte pontes com vigas, cabos e pilares e veja se o veículo consegue atravessar. Use o que aprendemos sobre estruturas e forças.</p><div id="g-ponte"></div><p class="al-hint" style="margin-top:14px">Os jogos abertos para todos (Caminho das setas, Quiz e Circuito elétrico) estão na aba <a href="#pratique" data-go="pratique">Pratique</a>.</p></div>
+      <div id="s-prog" hidden></div>
+      <div id="s-materiais" hidden>
+      <h3 class="mh">Apostilas e atividades</h3>
+      <div class="mats">
+        <div class="mat"><span class="mtag">Em preparação</span><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="30" y="8" width="60" height="76" rx="6" fill="#fff" stroke="#1b1724" stroke-width="3"/><rect x="30" y="8" width="60" height="20" rx="6" fill="#5a2d91"/><path d="M40 40h40M40 52h40M40 64h26" stroke="#b393ea" stroke-width="5" stroke-linecap="round"/></svg><h3>Apostilas das aulas</h3><p>Apostilas para acompanhar as aulas livres, com resumo, atividades e espaço para anotações.</p></div>
+        <div class="mat"><span class="mtag">Em preparação</span><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="14" width="76" height="62" rx="6" fill="#fff" stroke="#1b1724" stroke-width="3"/><path d="M34 30h52M34 44h52M34 58h34" stroke="#2fd38a" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="62" r="12" fill="#ffc928" stroke="#1b1724" stroke-width="3"/></svg><h3>Fichas de atividades</h3><p>Desafios práticos e situações-problema para fazer em sala ou em casa.</p></div>
+        <div class="mat"><span class="mtag">Em preparação</span><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="30" y="8" width="60" height="76" rx="6" fill="#fff" stroke="#1b1724" stroke-width="3"/><rect x="30" y="8" width="60" height="20" rx="6" fill="#139a62"/><path d="M40 40h40M40 52h40M40 64h26" stroke="#7fe0b0" stroke-width="5" stroke-linecap="round"/></svg><h3>Guias de programação</h3><p>Programas comentados usados nas aulas e nos treinos para campeonatos.</p></div>
+      </div>
+      <h3 class="mh">Manuais de montagem</h3>
+      <p class="mhp">Manuais passo a passo para montar robôs e modelos com diferentes kits LEGO.</p>
+      <div class="mats">
+        <div class="mat"><span class="mtag">Em preparação</span><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="24" y="10" width="72" height="72" rx="6" fill="#fff" stroke="#1b1724" stroke-width="3"/><rect x="24" y="10" width="72" height="16" rx="6" fill="#3fb6d6"/><rect x="40" y="40" width="40" height="16" rx="3" fill="#3fb6d6" stroke="#1b1724" stroke-width="2.5"/><rect x="44" y="34" width="8" height="6" rx="1.5" fill="#3fb6d6" stroke="#1b1724" stroke-width="2"/><rect x="56" y="34" width="8" height="6" rx="1.5" fill="#3fb6d6" stroke="#1b1724" stroke-width="2"/><rect x="68" y="34" width="8" height="6" rx="1.5" fill="#3fb6d6" stroke="#1b1724" stroke-width="2"/><text x="60" y="74" text-anchor="middle" font-family="Lexend,sans-serif" font-size="11" font-weight="800" fill="#1b1724">PASSO 1</text></svg><h3>LEGO WeDo 2.0</h3><p>Montagens para os primeiros passos na robótica, com motor e sensores simples.</p></div>
+        <div class="mat"><span class="mtag">Em preparação</span><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="24" y="10" width="72" height="72" rx="6" fill="#fff" stroke="#1b1724" stroke-width="3"/><rect x="24" y="10" width="72" height="16" rx="6" fill="#8c8f99"/><rect x="40" y="40" width="40" height="16" rx="3" fill="#8c8f99" stroke="#1b1724" stroke-width="2.5"/><rect x="44" y="34" width="8" height="6" rx="1.5" fill="#8c8f99" stroke="#1b1724" stroke-width="2"/><rect x="56" y="34" width="8" height="6" rx="1.5" fill="#8c8f99" stroke="#1b1724" stroke-width="2"/><rect x="68" y="34" width="8" height="6" rx="1.5" fill="#8c8f99" stroke="#1b1724" stroke-width="2"/><text x="60" y="74" text-anchor="middle" font-family="Lexend,sans-serif" font-size="11" font-weight="800" fill="#1b1724">PASSO 1</text></svg><h3>LEGO Mindstorms EV3</h3><p>Montagens de robôs com bloco programável, motores e sensores, muito usadas na OBR.</p></div>
+        <div class="mat"><span class="mtag">Em preparação</span><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="24" y="10" width="72" height="72" rx="6" fill="#fff" stroke="#1b1724" stroke-width="3"/><rect x="24" y="10" width="72" height="16" rx="6" fill="#ffc928"/><rect x="40" y="40" width="40" height="16" rx="3" fill="#ffc928" stroke="#1b1724" stroke-width="2.5"/><rect x="44" y="34" width="8" height="6" rx="1.5" fill="#ffc928" stroke="#1b1724" stroke-width="2"/><rect x="56" y="34" width="8" height="6" rx="1.5" fill="#ffc928" stroke="#1b1724" stroke-width="2"/><rect x="68" y="34" width="8" height="6" rx="1.5" fill="#ffc928" stroke="#1b1724" stroke-width="2"/><text x="60" y="74" text-anchor="middle" font-family="Lexend,sans-serif" font-size="11" font-weight="800" fill="#1b1724">PASSO 1</text></svg><h3>LEGO SPIKE Prime</h3><p>Bases de direção, braços e acessórios para treinos e para a FLL.</p></div>
+      </div>
+      <p class="sample">Os materiais vão chegando aos poucos, junto com as aulas.</p>
+    </div>
+      <div id="s-recados" hidden></div>
+    </div>
+    <div class="soon">
+      <div><b>Ainda não é aluno?</b><a href="#agendar" style="color:var(--pur);font-weight:700">Agende uma aula experimental</a></div>
+      <div><b>Para todos</b><a href="#pratique" style="color:var(--pur);font-weight:700">Jogos na aba Pratique</a></div>
+      <div><b>Dúvidas sobre o acesso?</b><a href="https://wa.me/5571986802224" target="_blank" rel="noopener" style="color:var(--pur);font-weight:700">Fale com a professora</a></div>
+    </div>
+  </div></div>
+</section>
+<section role="tabpanel" id="pratique" aria-labelledby="t-pratique" hidden>
+  <div class="band"><div class="wrap">
+    <h2>Pratique</h2>
+    <p>Jogos para praticar o que você aprendeu nas aulas: guie o robô com setas, teste seus conhecimentos, e monte circuitos elétricos. Jogos mais avançados, como o Construa a ponte, ficam na Área do aluno, porque usam o que aprendemos nas aulas.</p>
+    <div class="gpick" role="group" aria-label="Escolha o jogo">
+      <button data-game="setas" aria-pressed="true">Caminho das setas</button>
+      <button data-game="quiz" aria-pressed="false">Quiz do algoritmo</button>
+      <button data-game="circuito" aria-pressed="false">Circuito elétrico</button>
+          </div>
+
+    <div id="g-circuito" hidden></div>
+
+    <div id="g-setas" hidden>
+      <div class="game">
+        <div class="gh">
+          <div class="lvls" id="lvls" aria-label="Fases"></div>
+          <p class="gtitle" id="gt"></p>
+          <p class="hint" id="gh"></p>
+        </div>
+        <div class="gp">
+          <div class="pal" id="pal">
+            <button class="tile" data-d="3" aria-label="Seta para cima"></button>
+            <button class="tile" data-d="1" aria-label="Seta para baixo"></button>
+            <button class="tile" data-d="2" aria-label="Seta para a esquerda"></button>
+            <button class="tile" data-d="0" aria-label="Seta para a direita"></button>
+          </div>
+          <p class="palhelp">O robô só anda seguindo setas. Monte uma trilha: arraste uma seta para o quadradinho do robô e continue até a bandeira. Dica: toque numa seta aqui e depois toque em vários quadradinhos. Toque numa seta do tabuleiro para girar, ou arraste para fora para tirar.</p>
+        </div>
+        <div class="gb"><div class="board" id="board" aria-label="Tabuleiro do jogo"></div></div>
+        <div class="gc">
+          <div class="ctrl">
+            <button class="btn g" id="run">Executar</button>
+            <button class="btn o" id="clr">Limpar setas</button>
+            <button class="btn g" id="next" hidden>Próxima fase</button>
+          </div>
+          <p class="cnt" id="cnt"></p>
+          <p id="gmsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="g-quiz" hidden>
+      <div class="quiz" id="quiz"></div>
+    </div>
+
+    <div class="soon">
+      <div><b>Mais jogos em breve</b>Novos desafios de lógica e programação.</div>
+      <div><b>No celular ou no computador</b>Dá para jogar arrastando com o dedo ou com o mouse.</div>
+      <div><b>Quer aprender de verdade?</b><a href="#agendar" style="color:var(--pur);font-weight:700">Agende uma aula experimental</a></div>
+    </div>
+  </div></div>
+</section>
+<style>
+#loja .lj-hero{background:var(--pur);color:#fff}
+#loja .lj-hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+#loja .lj-hero p{color:#e6dcf3}
+.lj-perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.lj-perks span{background:#ffffff1f;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.lj-3d{background:#ffffff14;border:2px dashed #ffffff55;border-radius:22px;padding:22px}
+.lj-3d h3{color:var(--grn);margin-bottom:6px}.lj-3d p{margin:0 0 14px}
+.lj-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.lj-cats{display:flex;flex-wrap:wrap;gap:8px}
+.lj-cats button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px Lexend,sans-serif;cursor:pointer}
+.lj-cats button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lj-q input{min-width:220px}
+.lj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.lj-card{background:var(--gray);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.lj-img{position:relative;aspect-ratio:200/150;display:grid;place-items:center;background:#f1ebfa}
+.lj-c-3d{background:#e6f6ef}.lj-c-lego{background:#fff4d6}.lj-c-didatico{background:#e8f1fd}.lj-c-kit{background:#fbe8ef}
+.lj-img svg{width:80%;height:auto}.lj-img img{width:100%;height:100%;object-fit:cover}
+.lj-tag{position:absolute;top:10px;left:10px;font:700 12px Lexend,sans-serif;border-radius:999px;padding:4px 10px;background:#fff;color:#1b1724}
+.lj-tag.pronta{background:#2fd38a;color:#14101c}
+.lj-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.lj-body small{color:var(--soft);font-weight:600}.lj-body h3{margin:0;font-size:19px}.lj-body p{color:var(--soft);margin:0 0 10px;font-size:15px}
+.lj-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.lj-foot b{font:700 15px Lexend,sans-serif}.lj-foot .btn{min-height:44px;padding:0 16px;font-size:14px}
+.lj-none{color:var(--soft)}
+.lj-back{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px Lexend,sans-serif;cursor:pointer;margin-bottom:16px}
+.lj-lhead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;background:var(--gray);border-radius:20px;padding:18px 20px;margin-bottom:18px}
+.lj-lhead small{color:var(--soft);font-weight:600}.lj-lhead h3{font-size:clamp(22px,3vw,30px);margin:2px 0 4px}.lj-lhead p{color:var(--soft);margin:0}
+.lj-lhead .lj-tag{position:static}
+.lj-pers{border:3px dashed var(--pur)}
+.lj-tag.pers{background:var(--pur);color:#fff}
+
+.lj-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.lj-how div{background:var(--gray);border-radius:18px;padding:18px}.lj-how b{display:block;font:800 26px Lexend,sans-serif;color:var(--pur)}
+@media(max-width:820px){#loja .lj-hero .wrap,.lj-how{grid-template-columns:minmax(0,1fr)}.lj-q,.lj-q input{width:100%;min-width:0}}
+</style>
+<section role="tabpanel" id="loja" aria-labelledby="t-loja" hidden>
+  <div class="band lj-hero"><div class="wrap">
+    <div><h2>Loja</h2><p>Peças LEGO, impressões 3D e materiais para quem aprende e compete em robótica. Os pedidos são feitos direto comigo pelo WhatsApp.</p>
+    <div class="lj-perks"><span>Salvador e região</span><span>Encomendas personalizadas</span><span>Atendimento direto</span></div></div>
+    <div class="lj-3d"><h3>Tem uma ideia? Eu imprimo em 3D</h3><p>Suportes, peças de reposição, troféus e chaveiros sob medida para a sua equipe ou escola.</p><a class="btn g" href="https://wa.me/5571986802224?text=Ol%C3%A1%2C%20Prof.%20Mayane!%20Quero%20fazer%20uma%20encomenda%20em%203D." target="_blank" rel="noopener">Pedir orçamento</a></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div id="loja-app"></div>
+    <p class="sample">Produtos e textos de exemplo: troque pelos seus produtos, fotos e preços.</p>
+    <div class="lj-how"><div><b>1</b>Escolha o produto, toque em "Lista de itens" e escolha o modelo ou o personalizado.</div><div><b>2</b>A mensagem já vai pronta com o nome do produto.</div><div><b>3</b>Combinamos preço, entrega ou retirada.</div></div>
+  </div></div>
+</section>
+<section id="aula" hidden></section>
+</main>
+
+<style>
+footer{background:var(--pur2);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer a{text-decoration:none;font-weight:600}
+footer .l{display:flex;flex-wrap:wrap;gap:20px}
+</style>
+<footer class="band" style="padding-block:32px"><div class="wrap">
+  <span>Ìmọ̀ Hub · Prof. Mayane Souza · Robótica educacional e competitiva · Salvador, BA<br><small style="opacity:.85"><i>Ìmọ̀</i> significa "conhecimento" em iorubá. Nossa logo é o símbolo adinkra <i>Nea Onnim No Sua A, Ohu</i>: "quem não sabe pode aprender".</small></span>
+  <div class="l">
+    <a href="https://wa.me/5571986802224" target="_blank" rel="noopener">WhatsApp (71) 98680-2224</a>
+    <a href="https://instagram.com/imo.hub" target="_blank" rel="noopener">Instagram @imo.hub</a>
+    <a href="https://instagram.com/profmaysouza" target="_blank" rel="noopener">Instagram @profmaysouza</a>
+    <a href="#loja">Loja</a>
+    <a href="#professora" style="opacity:.7">Área da professora</a>
+  </div>
+</div></footer>
+
+<script src="backend.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('skills').innerHTML=['Lógica','Programação','Criatividade','Matemática na prática','Trabalho em equipe','Resolver problemas'].map(s=>`<span>${s}</span>`).join('');
+
+const comp=[
+  ['OBR','Olimpíada Brasileira de Robótica',['Robô de resgate e seguidor de linha','Sensores e calibração','Estratégia para a prova prática']],
+  ['FLL Explore','Primeiros passos em equipe',['Montagem com motores','Programação em blocos','Modelo e pôster do tema da temporada']],
+  ['FLL Challenge','Robô, missões e inovação',['Design e engenharia do robô','Programação das missões','Projeto de inovação e valores']]
+];
+$('compCards').innerHTML=comp.map(c=>`<article class="card"><span class="k">${c[0]}</span><h3>${c[1]}</h3><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const LV=[
+  {t:'A primeira trilha',h:'Comece no quadradinho do robô e coloque setas até a bandeira.',n:6,s:[0,2,0],g:[3,2],w:[]},
+  {t:'Hora de virar',h:'Siga para a direita e depois suba até a bandeira.',n:6,s:[0,4,0],g:[3,1],w:[]},
+  {t:'Contorne o muro',h:'O muro está no caminho. Desça antes de seguir.',n:6,s:[0,0,0],g:[4,4],w:[[2,0],[2,1],[2,2],[2,3]]},
+  {t:'Escada',h:'Direita, cima, direita, cima... percebeu o padrão?',n:6,s:[0,5,0],g:[5,0],w:[[3,5],[2,2],[5,3]]},
+  {t:'O caminho mais longo',h:'Nem sempre a linha reta funciona.',n:6,s:[0,0,1],g:[2,2],w:[[1,0],[1,1],[1,2],[1,3]]}
+];
+const DX=[1,0,-1,0],DY=[0,1,0,-1];
+const arrow=d=>`<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${(d+1)%4*90}deg)"><path d="M12 20V5M5 11l7-7 7 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+document.querySelectorAll('#pal .tile').forEach(t=>t.innerHTML=arrow(+t.dataset.d));
+const flag='<svg viewBox="0 0 24 24"><rect x="5" y="3" width="2.4" height="19" rx="1" fill="#1b1724"/><path d="M7.4 4h12l-3 4 3 4h-12z" fill="#139a62"/></svg>';
+const robo='<svg viewBox="0 0 40 40"><rect x="7" y="4" width="10" height="7" rx="2.5" fill="#1b1724"/><rect x="7" y="29" width="10" height="7" rx="2.5" fill="#1b1724"/><rect x="5" y="8" width="26" height="24" rx="6" fill="#2fd38a"/><rect x="5" y="8" width="26" height="5" rx="3" fill="#7ff0bd"/><rect x="24" y="11" width="11" height="18" rx="5" fill="#1b1724"/><circle cx="30" cy="15.5" r="3" fill="#2fd38a"/><circle cx="30" cy="24.5" r="3" fill="#2fd38a"/><path d="M9 13.5 19 20 9 26.5z" fill="#1b1724"/></svg>';
+let done={},lv=0,ar={},busy=false,pos,sel=null,rid=0;
+const board=$('board'),gm=(t,c)=>{$('gmsg').textContent=t;$('gmsg').className=c||''};
+const K=(x,y)=>x+','+y,L=()=>LV[lv],isW=(x,y)=>L().w.some(c=>c[0]===x&&c[1]===y),isG=(x,y)=>L().g[0]===x&&L().g[1]===y;
+function lvls(){$('lvls').innerHTML=LV.map((l,i)=>`<button data-l="${i}" class="${i===lv?'on':''} ${done[i]?'ok':''}" aria-label="Fase ${i+1}${done[i]?', concluída':''}">${done[i]?'✓ ':''}${i+1}</button>`).join('')}
+function place(){const b=board.querySelector('.bot');b.style.left=pos.x*100/L().n+'%';b.style.top=pos.y*100/L().n+'%';b.firstChild.style.transform=`rotate(${pos.r}deg)`}
+function reset(){const s=L().s;pos={x:s[0],y:s[1],d:s[2],r:s[2]*90};board.querySelectorAll('.cell.t,.cell.miss').forEach(c=>c.classList.remove('t','miss'));place()}
+function draw(){
+  const n=L().n;let h='';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k=K(x,y),d=ar[k];h+=`<div class="cell${isW(x,y)?' w':''}${isG(x,y)?' g':''}" data-x="${x}" data-y="${y}">${isG(x,y)?flag:''}${d!==undefined?`<div class="arr" data-k="${k}" data-d="${d}">${arrow(d)}</div>`:''}</div>`}
+  board.innerHTML=h+`<div class="bot">${robo}</div>`;
+  const c=Object.keys(ar).length;$('cnt').textContent=c?`Setas usadas: ${c}`:'';reset();
+}
+function load(i){lv=i;ar={};sel=null;board.style.setProperty('--n',L().n);$('gt').textContent=`Fase ${i+1}: ${L().t}`;$('gh').textContent=L().h;$('next').hidden=true;gm('');lvls();selDraw();draw()}
+function selDraw(){document.querySelectorAll('#pal .tile').forEach(t=>t.classList.toggle('sel',+t.dataset.d===sel))}
+function setAt(x,y,d){if(isW(x,y)||isG(x,y)){gm('Não dá para colocar seta aí.','bad');return}ar[K(x,y)]=d;gm('');draw()}
+function lock(v){busy=v;document.querySelectorAll('#pal button,#clr,#run,#lvls button').forEach(b=>b.disabled=v)}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// arrastar com dedo ou mouse
+let dr=null;
+const cellAt=(x,y)=>document.elementFromPoint(x,y)?.closest('#board .cell');
+function hov(c){board.querySelectorAll('.cell.hov').forEach(x=>x.classList.remove('hov'));if(c)c.classList.add('hov')}
+document.addEventListener('pointerdown',e=>{
+  const t=e.target.closest('#pal .tile,#board .arr');if(!t||busy||e.button>0)return;
+  e.preventDefault();dr={d:+t.dataset.d,from:t.dataset.k||null,x:e.clientX,y:e.clientY,g:null,src:t};
+});
+addEventListener('pointermove',e=>{
+  if(!dr)return;
+  if(!dr.g){if(Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<6)return;
+    dr.g=document.createElement('div');dr.g.className='tile ghost';dr.g.innerHTML=arrow(dr.d);document.body.append(dr.g);if(dr.from)dr.src.style.opacity='.25'}
+  dr.g.style.left=e.clientX+'px';dr.g.style.top=e.clientY+'px';hov(cellAt(e.clientX,e.clientY));
+});
+addEventListener('pointerup',e=>{
+  if(!dr)return;const d=dr;dr=null;
+  if(!d.g){ if(d.from){ if(sel!==null){const[x,y]=d.from.split(',').map(Number);setAt(x,y,sel)}else{ar[d.from]=(ar[d.from]+1)%4;draw()} }
+            else{sel=sel===d.d?null:d.d;selDraw();if(sel!==null)gm('Agora toque no quadradinho onde quer colocar a seta.')} return}
+  d.g.remove();const c=cellAt(e.clientX,e.clientY);hov(null);
+  if(d.from)delete ar[d.from];
+  if(c)setAt(+c.dataset.x,+c.dataset.y,d.d);else draw();
+});
+addEventListener('pointercancel',()=>{if(dr){dr.g?.remove();dr=null;hov(null);draw()}});
+board.addEventListener('click',e=>{if(busy||e.target.closest('.arr'))return;const c=e.target.closest('.cell');if(c&&sel!==null)setAt(+c.dataset.x,+c.dataset.y,sel)});
+document.addEventListener('click',e=>{const t=e.target.closest('#pal .tile');if(!t||e.detail!==0||busy)return;sel=+t.dataset.d;selDraw();gm('Agora escolha o quadradinho no tabuleiro.')});
+async function run(){
+  if(busy)return;const my=++rid;reset();sel=null;selDraw();gm('Executando...');lock(true);await wait(250);if(my!==rid)return;
+  const n=L().n;let res='loop';
+  for(let s=0;s<60;s++){
+    board.querySelector(`.cell[data-x="${pos.x}"][data-y="${pos.y}"]`).classList.add('t');
+    const a=ar[K(pos.x,pos.y)];
+    if(a===undefined){board.querySelector(`.cell[data-x="${pos.x}"][data-y="${pos.y}"]`).classList.add('miss');res='stop';break}
+    if(a!==pos.d){const dl=(a-pos.d+4)%4;pos.r+=dl===3?-90:dl*90;pos.d=a;place();await wait(320);if(my!==rid)return}
+    const nx=pos.x+DX[pos.d],ny=pos.y+DY[pos.d];
+    if(nx<0||ny<0||nx>=n||ny>=n||isW(nx,ny)){res='crash';break}
+    pos.x=nx;pos.y=ny;place();await wait(420);if(my!==rid)return;
+    if(isG(nx,ny)){res='win';break}
+  }
+  lock(false);
+  if(res==='crash'){const b=board.querySelector('.bot');b.classList.remove('crash');void b.offsetWidth;b.classList.add('crash');gm('Ops! O robô bateu. Mude as setas e tente de novo.','bad')}
+  else if(res==='stop')gm('O robô parou: falta uma seta no quadradinho marcado de vermelho para dizer para onde ele vai.','bad');
+  else if(res==='loop')gm('O robô ficou andando em círculos! Mude alguma seta.','bad');
+  else{done[lv]=1;lvls();const c=Object.keys(ar).length;gm(lv<LV.length-1?`Muito bem! Você resolveu com ${c} seta${c===1?'':'s'}.`:'Parabéns! Você completou todas as fases!','good');$('next').hidden=lv>=LV.length-1}
+}
+$('clr').addEventListener('click',()=>{ar={};gm('');draw()});
+$('run').addEventListener('click',run);
+$('next').addEventListener('click',()=>load(lv+1));
+$('lvls').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b&&!busy)load(+b.dataset.l)});
+
+// Quiz
+const QZ=[
+  ['O que é um algoritmo?',['Uma sequência de passos para resolver um problema','Um tipo de robô muito rápido','Uma peça que liga o motor'],0,'Algoritmo é o passo a passo. Uma receita de bolo também é um algoritmo!'],
+  ['Para escovar os dentes, qual passo vem primeiro?',['Enxaguar a boca','Colocar a pasta na escova','Guardar a escova'],1,'A ordem dos passos importa, no dia a dia e na programação.'],
+  ['O robô está olhando para a direita. Se ele virar à direita, para onde vai olhar?',['Para cima','Para a esquerda','Para baixo'],2,'Virar à direita é girar como os ponteiros do relógio: da direita, ele passa a olhar para baixo.'],
+  ['Um bloco "Repetir 4 vezes: Andar" faz o robô andar quantas casas?',['4 casas','1 casa','8 casas'],0,'O bloco Repetir economiza blocos: em vez de 4 blocos Andar, usamos 1.'],
+  ['Na programação, o que é um "bug"?',['Um inseto que mora no robô','Um erro no programa','Um tipo de sensor'],1,'Achar e corrigir o erro se chama depurar. Todo programador faz isso!'],
+  ['Qual sensor ajuda o robô a seguir uma linha preta no chão?',['Sensor de cor','Sensor de toque','Alto-falante'],0,'O sensor de cor percebe a diferença entre a linha preta e o chão claro.'],
+  ['O sensor de distância viu uma parede bem perto. O que um bom programa faz?',['Acelera o robô','Desliga a tela','Para ou desvia o robô'],2,'É a ideia do "se... então": SE tiver obstáculo, ENTÃO pare ou desvie.']
+];
+let qi=0,qs=0,qa=false;
+function qDraw(){
+  const Q=$('quiz');
+  if(qi>=QZ.length){Q.innerHTML=`<div class="qend"><p class="qn">Resultado</p><b>${qs} de ${QZ.length}</b><p style="margin:12px auto 20px">${qs===QZ.length?'Perfeito! Você pensa como um programador.':qs>=4?'Muito bem! Você já entende bastante de algoritmos.':'Bom começo! Jogue de novo para aprender mais.'}</p><button class="btn g" id="qre">Jogar de novo</button></div>`;return}
+  const [q,o]=QZ[qi];qa=false;
+  Q.innerHTML=`<p class="qn">Pergunta ${qi+1} de ${QZ.length}</p><div class="qbar"><i style="width:${qi/QZ.length*100}%"></i></div><p class="qq">${q}</p><div class="opts">${o.map((t,i)=>`<button data-o="${i}">${t}</button>`).join('')}</div><p id="qfb" aria-live="polite"></p><button class="btn g" id="qnx" hidden>${qi<QZ.length-1?'Próxima pergunta':'Ver resultado'}</button>`;
+}
+$('quiz').addEventListener('click',e=>{
+  if(e.target.closest('#qre')){qi=0;qs=0;qDraw();return}
+  if(e.target.closest('#qnx')){qi++;qDraw();return}
+  const b=e.target.closest('[data-o]');if(!b||qa)return;qa=true;
+  const [,,c,ex]=QZ[qi],ok=+b.dataset.o===c;if(ok)qs++;
+  $('quiz').querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(+x.dataset.o===c)x.classList.add('right')});if(!ok)b.classList.add('wrong');
+  const f=$('qfb');f.textContent=(ok?'Acertou! ':'Quase! ')+ex;f.className=ok?'good':'bad';$('qnx').hidden=false;$('qnx').focus();
+});
+function pick(g){document.querySelectorAll('.gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.game===g));$('g-setas').hidden=g!=='setas';$('g-quiz').hidden=g!=='quiz';$('g-circuito').hidden=g!=='circuito';if(g==='circuito')window.Circuito?.show();else window.Circuito?.hide()}
+document.querySelector('.gpick').addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(b&&!busy)pick(b.dataset.game)});
+const ART={"heroRobotica":"<svg viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Robô mascote acenando, com uma engrenagem e uma placa de código\"><circle cx=\"180\" cy=\"128\" r=\"104\" fill=\"#b393ea\" opacity=\".35\"/><circle cx=\"292\" cy=\"44\" r=\"18\" fill=\"#8b5cd6\"/><circle cx=\"54\" cy=\"70\" r=\"11\" fill=\"#2fd38a\"/>\n  <g transform=\"translate(58 150)\"><circle r=\"22\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle r=\"7\" fill=\"#5a2d91\"/><rect x=\"-5\" y=\"-30\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\" transform=\"rotate(0)\"/><rect x=\"-5\" y=\"-30\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\" transform=\"rotate(45)\"/><rect x=\"-5\" y=\"-30\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\" transform=\"rotate(90)\"/><rect x=\"-5\" y=\"-30\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\" transform=\"rotate(135)\"/><rect x=\"-5\" y=\"-30\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\" transform=\"rotate(180)\"/><rect x=\"-5\" y=\"-30\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\" transform=\"rotate(225)\"/><rect x=\"-5\" y=\"-30\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\" transform=\"rotate(270)\"/><rect x=\"-5\" y=\"-30\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\" transform=\"rotate(315)\"/></g>\n  <g transform=\"translate(180 170) scale(1.25)\" stroke=\"#1b1724\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M-24 4 L-40 -22\" fill=\"none\" stroke-width=\"9\"/><path d=\"M24 4 L40 20\" fill=\"none\" stroke-width=\"9\"/>\n<circle cx=\"-40\" cy=\"-24\" r=\"7\" fill=\"#ffffff\"/><circle cx=\"40\" cy=\"22\" r=\"7\" fill=\"#ffffff\"/>\n<rect x=\"-18\" y=\"34\" width=\"13\" height=\"20\" rx=\"5\" fill=\"#ffffff\"/><rect x=\"5\" y=\"34\" width=\"13\" height=\"20\" rx=\"5\" fill=\"#ffffff\"/>\n<rect x=\"-26\" y=\"-12\" width=\"52\" height=\"50\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"-14\" y=\"0\" width=\"28\" height=\"22\" rx=\"7\" fill=\"#b393ea\"/><circle cx=\"0\" cy=\"11\" r=\"5\" fill=\"#2fd38a\" stroke=\"none\"/>\n<rect x=\"-34\" y=\"-68\" width=\"68\" height=\"54\" rx=\"22\" fill=\"#ffffff\"/><rect x=\"-25\" y=\"-59\" width=\"50\" height=\"34\" rx=\"13\" fill=\"#3f1d6b\"/>\n<rect x=\"-16\" y=\"-50\" width=\"10\" height=\"14\" rx=\"5\" fill=\"#2fd38a\" stroke=\"none\"/><rect x=\"6\" y=\"-50\" width=\"10\" height=\"14\" rx=\"5\" fill=\"#2fd38a\" stroke=\"none\"/>\n<path d=\"M0 -68v-12\" fill=\"none\"/><circle cx=\"0\" cy=\"-84\" r=\"6\" fill=\"#2fd38a\"/></g><rect x=\"250\" y=\"160\" width=\"64\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><path d=\"M262 176h18M262 188h36\" stroke=\"#5a2d91\" stroke-width=\"4\"/></svg>","areas":"<svg viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Robô no centro ligado a mecânica, elétrica, eletrônica e computação\"><g transform=\"translate(180 150) scale(0.95)\" stroke=\"#1b1724\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M-24 4 L-40 20\" fill=\"none\" stroke-width=\"9\"/><path d=\"M24 4 L40 20\" fill=\"none\" stroke-width=\"9\"/>\n<circle cx=\"-40\" cy=\"22\" r=\"7\" fill=\"#ffffff\"/><circle cx=\"40\" cy=\"22\" r=\"7\" fill=\"#ffffff\"/>\n<rect x=\"-18\" y=\"34\" width=\"13\" height=\"20\" rx=\"5\" fill=\"#ffffff\"/><rect x=\"5\" y=\"34\" width=\"13\" height=\"20\" rx=\"5\" fill=\"#ffffff\"/>\n<rect x=\"-26\" y=\"-12\" width=\"52\" height=\"50\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"-14\" y=\"0\" width=\"28\" height=\"22\" rx=\"7\" fill=\"#b393ea\"/><circle cx=\"0\" cy=\"11\" r=\"5\" fill=\"#2fd38a\" stroke=\"none\"/>\n<rect x=\"-34\" y=\"-68\" width=\"68\" height=\"54\" rx=\"22\" fill=\"#ffffff\"/><rect x=\"-25\" y=\"-59\" width=\"50\" height=\"34\" rx=\"13\" fill=\"#3f1d6b\"/>\n<rect x=\"-16\" y=\"-50\" width=\"10\" height=\"14\" rx=\"5\" fill=\"#2fd38a\" stroke=\"none\"/><rect x=\"6\" y=\"-50\" width=\"10\" height=\"14\" rx=\"5\" fill=\"#2fd38a\" stroke=\"none\"/>\n<path d=\"M0 -68v-12\" fill=\"none\"/><circle cx=\"0\" cy=\"-84\" r=\"6\" fill=\"#2fd38a\"/></g>\n  <g transform=\"translate(60 48)\"><circle r=\"30\" fill=\"#b393ea\" opacity=\".45\"/><circle r=\"16\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle r=\"5\" fill=\"#5a2d91\"/></g><text x=\"60\" y=\"96\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Mecânica</text><path d=\"M94 48 L140 80\" stroke=\"#8c8f99\" stroke-width=\"2\" stroke-dasharray=\"4 5\"/><g transform=\"translate(300 48)\"><circle r=\"30\" fill=\"#b393ea\" opacity=\".45\"/><path d=\"M4 -20 -10 3h9l-5 18 16-25h-9l5-16z\" fill=\"#ffc928\" stroke=\"#1b1724\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></g><text x=\"300\" y=\"96\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Elétrica</text><path d=\"M266 48 L220 80\" stroke=\"#8c8f99\" stroke-width=\"2\" stroke-dasharray=\"4 5\"/><g transform=\"translate(60 168)\"><circle r=\"30\" fill=\"#b393ea\" opacity=\".45\"/><rect x=\"-15\" y=\"-15\" width=\"30\" height=\"30\" rx=\"4\" fill=\"#1b1724\"/><path d=\"M-9 -20v-5M0 -20v-5M9 -20v-5M-9 20v5M0 20v5M9 20v5\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle r=\"5\" fill=\"#2fd38a\"/></g><text x=\"60\" y=\"216\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Eletrônica</text><path d=\"M94 168 L140 120\" stroke=\"#8c8f99\" stroke-width=\"2\" stroke-dasharray=\"4 5\"/><g transform=\"translate(300 168)\"><circle r=\"30\" fill=\"#b393ea\" opacity=\".45\"/><rect x=\"-20\" y=\"-15\" width=\"40\" height=\"27\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><path d=\"M-8 -5l-6 5 6 5M8 -5l6 5-6 5\" stroke=\"#5a2d91\" stroke-width=\"3\" fill=\"none\"/><path d=\"M-8 18h16\" stroke=\"#1b1724\" stroke-width=\"3\"/></g><text x=\"300\" y=\"216\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Computação</text><path d=\"M266 168 L220 120\" stroke=\"#8c8f99\" stroke-width=\"2\" stroke-dasharray=\"4 5\"/></svg>","exemplos":"<svg viewBox=\"0 0 360 210\" role=\"img\" aria-label=\"Desenhos de um elevador, um guindaste e um metrô\"><g transform=\"translate(20 20)\"><rect x=\"10\" y=\"0\" width=\"70\" height=\"150\" rx=\"4\" fill=\"#dde0e6\" stroke=\"#1b1724\" stroke-width=\"3\"/><rect x=\"20\" y=\"20\" width=\"50\" height=\"120\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M45 20v120\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><rect x=\"27\" y=\"4\" width=\"36\" height=\"12\" rx=\"3\" fill=\"#1b1724\"/><path d=\"M38 12l7-5 7 5\" stroke=\"#2fd38a\" stroke-width=\"2.5\" fill=\"none\"/><circle cx=\"76\" cy=\"80\" r=\"4\" fill=\"#2fd38a\" stroke=\"#1b1724\" stroke-width=\"2\"/></g><text x=\"65\" y=\"195\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Elevador</text>\n  <g transform=\"translate(130 18)\" stroke=\"#1b1724\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M30 152V10M44 152V10\" /><path d=\"M30 20l14 16M44 36 30 52M30 52l14 16M44 68 30 84M30 84l14 16M44 100 30 116M30 116l14 16\" stroke-width=\"1.8\"/><path d=\"M0 10h110M0 22h110\" fill=\"none\"/><path d=\"M8 10l10 12M28 10l10 12M60 10l10 12M80 10l10 12\" stroke-width=\"1.8\"/><rect x=\"22\" y=\"152\" width=\"30\" height=\"8\" fill=\"#1b1724\"/><path d=\"M100 22v44\" stroke-width=\"2\"/><path d=\"M92 66h16v8h-16z\" fill=\"#ffc928\"/><rect x=\"-6\" y=\"6\" width=\"18\" height=\"20\" fill=\"#8c8f99\"/><path d=\"M30 10L37 -4 44 10\" /></g><g transform=\"translate(130 18)\"><path d=\"M30 10h14v142h-14z\" fill=\"#ffc928\" opacity=\".55\"/><path d=\"M0 10h110v12H0z\" fill=\"#ffc928\" opacity=\".55\"/></g><text x=\"185\" y=\"195\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Guindaste</text>\n  <g transform=\"translate(250 70)\"><path d=\"M0 70V30Q0 0 34 0h66v70z\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><path d=\"M8 32Q10 10 34 10h10v24H8z\" fill=\"#3f1d6b\"/><rect x=\"54\" y=\"12\" width=\"18\" height=\"20\" rx=\"3\" fill=\"#3f1d6b\"/><rect x=\"80\" y=\"12\" width=\"18\" height=\"20\" rx=\"3\" fill=\"#3f1d6b\"/><path d=\"M0 46h100\" stroke=\"#5a2d91\" stroke-width=\"6\"/><circle cx=\"24\" cy=\"74\" r=\"8\" fill=\"#1b1724\"/><circle cx=\"80\" cy=\"74\" r=\"8\" fill=\"#1b1724\"/><path d=\"M-10 84h120\" stroke=\"#8c8f99\" stroke-width=\"3\"/><circle cx=\"12\" cy=\"56\" r=\"4\" fill=\"#ffc928\"/></g><text x=\"305\" y=\"195\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Metrô</text></svg>","livro":"<svg viewBox=\"0 0 360 210\" role=\"img\" aria-label=\"Livro aberto de ficção científica sobre robôs\"><circle cx=\"180\" cy=\"105\" r=\"92\" fill=\"#b393ea\" opacity=\".35\"/><path d=\"M180 50Q140 34 86 44v118q54-10 94 6z\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M180 50q40-16 94-6v118q-54-10-94 6z\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M104 70h56M104 86h56M104 102h44M104 118h56M104 134h40\" stroke=\"#dde0e6\" stroke-width=\"4\"/>\n  <g transform=\"translate(228 132) scale(0.55)\" stroke=\"#1b1724\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M-24 4 L-40 -22\" fill=\"none\" stroke-width=\"9\"/><path d=\"M24 4 L40 20\" fill=\"none\" stroke-width=\"9\"/>\n<circle cx=\"-40\" cy=\"-24\" r=\"7\" fill=\"#ffffff\"/><circle cx=\"40\" cy=\"22\" r=\"7\" fill=\"#ffffff\"/>\n<rect x=\"-18\" y=\"34\" width=\"13\" height=\"20\" rx=\"5\" fill=\"#ffffff\"/><rect x=\"5\" y=\"34\" width=\"13\" height=\"20\" rx=\"5\" fill=\"#ffffff\"/>\n<rect x=\"-26\" y=\"-12\" width=\"52\" height=\"50\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"-14\" y=\"0\" width=\"28\" height=\"22\" rx=\"7\" fill=\"#b393ea\"/><circle cx=\"0\" cy=\"11\" r=\"5\" fill=\"#2fd38a\" stroke=\"none\"/>\n<rect x=\"-34\" y=\"-68\" width=\"68\" height=\"54\" rx=\"22\" fill=\"#ffffff\"/><rect x=\"-25\" y=\"-59\" width=\"50\" height=\"34\" rx=\"13\" fill=\"#3f1d6b\"/>\n<rect x=\"-16\" y=\"-50\" width=\"10\" height=\"14\" rx=\"5\" fill=\"#2fd38a\" stroke=\"none\"/><rect x=\"6\" y=\"-50\" width=\"10\" height=\"14\" rx=\"5\" fill=\"#2fd38a\" stroke=\"none\"/>\n<path d=\"M0 -68v-12\" fill=\"none\"/><circle cx=\"0\" cy=\"-84\" r=\"6\" fill=\"#2fd38a\"/></g><text x=\"228\" y=\"74\" fill=\"#5a2d91\" font-family=\"Lexend,sans-serif\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">EU, ROBÔ</text><path d=\"M60 40q-8 6-6 16M74 40q-8 6-6 16\" stroke=\"#5a2d91\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300 150q8-6 6-16M286 150q8-6 6-16\" stroke=\"#5a2d91\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/></svg>","leis":"<svg viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"Três cartões com desenhos das três leis da robótica\"><g transform=\"translate(60 0)\"><rect x=\"-54\" y=\"8\" width=\"108\" height=\"174\" rx=\"18\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><text x=\"0\" y=\"36\" fill=\"#5a2d91\" font-family=\"Lexend,sans-serif\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">1ª Lei</text><g transform=\"translate(0 92)\"><circle cx=\"-14\" cy=\"-10\" r=\"12\" fill=\"#ffc928\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M-30 30q0-26 16-26t16 26z\" fill=\"#ffc928\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M14 -30q-12-16 0-18q4-1 6 6q2-7 6-6q12 2 0 18l-6 6z\" fill=\"#ff6b5e\" stroke=\"#1b1724\" stroke-width=\"2\"/><rect x=\"8\" y=\"-14\" width=\"28\" height=\"24\" rx=\"9\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><rect x=\"13\" y=\"-9\" width=\"18\" height=\"11\" rx=\"4\" fill=\"#3f1d6b\"/><rect x=\"8\" y=\"12\" width=\"28\" height=\"22\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\"/></g><text x=\"0\" y=\"160\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-size=\"12\">Proteger pessoas</text></g><g transform=\"translate(180 0)\"><rect x=\"-54\" y=\"8\" width=\"108\" height=\"174\" rx=\"18\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><text x=\"0\" y=\"36\" fill=\"#5a2d91\" font-family=\"Lexend,sans-serif\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">2ª Lei</text><g transform=\"translate(0 92)\"><circle cx=\"-18\" cy=\"-10\" r=\"12\" fill=\"#ffc928\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M-34 30q0-26 16-26t16 26z\" fill=\"#ffc928\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M-6 -44h44v24h-28l-8 8v-8h-8z\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M6 -32l6 6 12-12\" stroke=\"#139a62\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"10\" y=\"-8\" width=\"28\" height=\"22\" rx=\"9\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><rect x=\"15\" y=\"-3\" width=\"18\" height=\"10\" rx=\"4\" fill=\"#3f1d6b\"/><rect x=\"10\" y=\"16\" width=\"28\" height=\"18\" rx=\"7\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\"/></g><text x=\"0\" y=\"160\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-size=\"12\">Obedecer</text></g><g transform=\"translate(300 0)\"><rect x=\"-54\" y=\"8\" width=\"108\" height=\"174\" rx=\"18\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><text x=\"0\" y=\"36\" fill=\"#5a2d91\" font-family=\"Lexend,sans-serif\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">3ª Lei</text><g transform=\"translate(0 92)\"><path d=\"M0 -40l30 10v20q0 28-30 42q-30-14-30-42v-20z\" fill=\"#2fd38a\" stroke=\"#1b1724\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><rect x=\"-14\" y=\"-18\" width=\"28\" height=\"22\" rx=\"9\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><rect x=\"-9\" y=\"-13\" width=\"18\" height=\"10\" rx=\"4\" fill=\"#3f1d6b\"/><rect x=\"-12\" y=\"6\" width=\"24\" height=\"16\" rx=\"6\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\"/></g><text x=\"0\" y=\"160\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-size=\"12\">Se proteger</text></g></svg>","algoritmo":"<svg viewBox=\"0 0 360 210\" role=\"img\" aria-label=\"Computador mostrando os passos de um algoritmo\"><rect x=\"80\" y=\"20\" width=\"200\" height=\"140\" rx=\"14\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"4\"/><rect x=\"94\" y=\"34\" width=\"172\" height=\"112\" rx=\"6\" fill=\"#e9f7f1\"/><path d=\"M160 180h40l6 16h-52z\" fill=\"#8c8f99\" stroke=\"#1b1724\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M140 196h80\" stroke=\"#1b1724\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <g transform=\"translate(180 56)\"><circle r=\"10\" fill=\"#ffc928\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><circle r=\"3.5\" fill=\"#1b1724\"/></g><path d=\"M180 66v14M180 80h-46M180 80h46M134 80v14M226 80v14\" stroke=\"#1b1724\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"164\" y=\"92\" width=\"32\" height=\"18\" rx=\"3\" fill=\"#2fd38a\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M134 94l12 12-12 12-12-12z\" fill=\"#ff6b5e\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M226 94l12 12-12 12-12-12z\" fill=\"#ff6b5e\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M134 118v10h92v-10M180 110v18\" stroke=\"#1b1724\" stroke-width=\"2.5\" fill=\"none\"/><circle cx=\"180\" cy=\"132\" r=\"5\" fill=\"#ffc928\" stroke=\"#1b1724\" stroke-width=\"2\"/></svg>","fluxo":"<svg viewBox=\"0 0 360 300\" role=\"img\" aria-label=\"Fluxograma: o que fazer quando a lâmpada não funciona\"><g font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\">\n  <rect x=\"100\" y=\"8\" width=\"140\" height=\"32\" rx=\"16\" fill=\"#ffd6d2\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" fill=\"#1b1724\">A lâmpada não funciona</text><path d=\"M170 40V54\" stroke=\"#1b1724\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M165 53l5 9 5-9z\" fill=\"#1b1724\"/>\n  <path d=\"M170 62l88 36-88 36-88-36z\" fill=\"#fff3b0\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><text x=\"170\" y=\"96\" fill=\"#1b1724\">A lâmpada estava</text><text x=\"170\" y=\"110\" fill=\"#1b1724\">ligada na tomada?</text>\n  <path d=\"M258 98H276\" stroke=\"#1b1724\" stroke-width=\"3\" fill=\"none\"/><path d=\"M274 92l10 6-10 6z\" fill=\"#1b1724\"/><text x=\"271\" y=\"90\" fill=\"#1b1724\">Não</text><rect x=\"284\" y=\"82\" width=\"70\" height=\"32\" rx=\"6\" fill=\"#c9f3df\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><text x=\"319\" y=\"96\" fill=\"#1b1724\">Ligar na</text><text x=\"319\" y=\"108\" fill=\"#1b1724\">tomada</text>\n  <path d=\"M170 134V152\" stroke=\"#1b1724\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M165 151l5 9 5-9z\" fill=\"#1b1724\"/><text x=\"182\" y=\"150\" fill=\"#1b1724\">Sim</text>\n  <path d=\"M170 160l82 32-82 32-82-32z\" fill=\"#fff3b0\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><text x=\"170\" y=\"196\" fill=\"#1b1724\">A lâmpada queimou?</text>\n  <path d=\"M252 192H276\" stroke=\"#1b1724\" stroke-width=\"3\" fill=\"none\"/><path d=\"M274 186l10 6-10 6z\" fill=\"#1b1724\"/><text x=\"268\" y=\"184\" fill=\"#1b1724\">Sim</text><rect x=\"284\" y=\"176\" width=\"70\" height=\"32\" rx=\"6\" fill=\"#c9f3df\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><text x=\"319\" y=\"190\" fill=\"#1b1724\">Trocar a</text><text x=\"319\" y=\"202\" fill=\"#1b1724\">lâmpada</text>\n  <path d=\"M170 224V244\" stroke=\"#1b1724\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M165 243l5 9 5-9z\" fill=\"#1b1724\"/><text x=\"182\" y=\"242\" fill=\"#1b1724\">Não</text><rect x=\"110\" y=\"252\" width=\"120\" height=\"32\" rx=\"6\" fill=\"#c9f3df\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><text x=\"170\" y=\"266\" fill=\"#1b1724\">Chamar um adulto</text><text x=\"170\" y=\"278\" fill=\"#1b1724\">para ver o abajur</text></g></svg>","diagrama":"<svg viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Diagrama mostrando as partes de um robô ligadas por linhas\"><path d=\"M120 60h80v-26h50M200 60v62h50M200 122v60h50\" stroke=\"#5a2d91\" stroke-width=\"3\" fill=\"none\"/><path d=\"M70 120l50-50 50 50-50 50z\" fill=\"#b393ea\" stroke=\"#5a2d91\" stroke-width=\"3\"/><path d=\"M120 70V60\" stroke=\"#5a2d91\" stroke-width=\"3\"/><path d=\"M170 120h30\" stroke=\"#5a2d91\" stroke-width=\"3\"/>\n  <rect x=\"250\" y=\"16\" width=\"96\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#5a2d91\" stroke-width=\"3\"/><text x=\"298\" y=\"39\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Sensores</text><rect x=\"250\" y=\"104\" width=\"96\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#5a2d91\" stroke-width=\"3\"/><text x=\"298\" y=\"127\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Controlador</text><rect x=\"250\" y=\"164\" width=\"96\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#5a2d91\" stroke-width=\"3\"/><text x=\"298\" y=\"187\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Motores</text><text x=\"120\" y=\"124\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-family=\"Lexend,sans-serif\" font-size=\"15\">Robô</text></svg>","desafio":"<svg viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Dupla no desafio: o programador dá instruções e o colega vendado desenha\"><rect x=\"150\" y=\"120\" width=\"150\" height=\"80\" rx=\"6\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\" transform=\"rotate(-4 225 160)\"/><path d=\"M180 170q20-30 40 0t40 0\" stroke=\"#5a2d91\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>\n  <g transform=\"translate(250 40)\"><circle cx=\"0\" cy=\"20\" r=\"24\" fill=\"#ffc928\" stroke=\"#1b1724\" stroke-width=\"3\"/><rect x=\"-26\" y=\"12\" width=\"52\" height=\"12\" rx=\"5\" fill=\"#5a2d91\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M-22 70q0-26 22-26t22 26z\" fill=\"#2fd38a\" stroke=\"#1b1724\" stroke-width=\"3\"/><path d=\"M-14 58l-26 46\" stroke=\"#1b1724\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M-42 100l-8 16\" stroke=\"#ff6b5e\" stroke-width=\"6\" stroke-linecap=\"round\"/></g>\n  <g transform=\"translate(70 70)\"><circle cx=\"0\" cy=\"20\" r=\"24\" fill=\"#f2c9a0\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle cx=\"-8\" cy=\"16\" r=\"3\" fill=\"#1b1724\"/><circle cx=\"8\" cy=\"16\" r=\"3\" fill=\"#1b1724\"/><path d=\"M-7 28q7 6 14 0\" stroke=\"#1b1724\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M-24 76q0-30 24-30t24 30z\" fill=\"#b393ea\" stroke=\"#1b1724\" stroke-width=\"3\"/><rect x=\"-16\" y=\"80\" width=\"32\" height=\"40\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M-8 108q8-16 16 0\" stroke=\"#5a2d91\" stroke-width=\"3\" fill=\"none\"/></g>\n  <path d=\"M96 14h150v48h-104l-14 12v-12h-32z\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text x=\"171\" y=\"34\" fill=\"#1b1724\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\">Desenhe uma linha</text><text x=\"171\" y=\"51\" fill=\"#1b1724\" font-family=\"Inter,sans-serif\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\">ondulada para a direita</text></svg>","heroRobo":"<svg viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Robô com um olho e uma engrenagem: perceber e agir\"><circle cx=\"180\" cy=\"124\" r=\"100\" fill=\"#b393ea\" opacity=\".35\"/><g transform=\"translate(180 168) scale(1.2)\" stroke=\"#1b1724\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M-24 4 L-40 -22\" fill=\"none\" stroke-width=\"9\"/><path d=\"M24 4 L40 20\" fill=\"none\" stroke-width=\"9\"/>\n<circle cx=\"-40\" cy=\"-24\" r=\"7\" fill=\"#ffffff\"/><circle cx=\"40\" cy=\"22\" r=\"7\" fill=\"#ffffff\"/>\n<rect x=\"-18\" y=\"34\" width=\"13\" height=\"20\" rx=\"5\" fill=\"#ffffff\"/><rect x=\"5\" y=\"34\" width=\"13\" height=\"20\" rx=\"5\" fill=\"#ffffff\"/>\n<rect x=\"-26\" y=\"-12\" width=\"52\" height=\"50\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"-14\" y=\"0\" width=\"28\" height=\"22\" rx=\"7\" fill=\"#b393ea\"/><circle cx=\"0\" cy=\"11\" r=\"5\" fill=\"#2fd38a\" stroke=\"none\"/>\n<rect x=\"-34\" y=\"-68\" width=\"68\" height=\"54\" rx=\"22\" fill=\"#ffffff\"/><rect x=\"-25\" y=\"-59\" width=\"50\" height=\"34\" rx=\"13\" fill=\"#3f1d6b\"/>\n<rect x=\"-16\" y=\"-50\" width=\"10\" height=\"14\" rx=\"5\" fill=\"#2fd38a\" stroke=\"none\"/><rect x=\"6\" y=\"-50\" width=\"10\" height=\"14\" rx=\"5\" fill=\"#2fd38a\" stroke=\"none\"/>\n<path d=\"M0 -68v-12\" fill=\"none\"/><circle cx=\"0\" cy=\"-84\" r=\"6\" fill=\"#2fd38a\"/></g>\n  <g transform=\"translate(60 70)\"><path d=\"M-24 0s10-16 24-16 24 16 24 16-10 16-24 16-24-16-24-16z\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle r=\"7\" fill=\"#5a2d91\"/></g><g transform=\"translate(300 80)\"><circle r=\"20\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle r=\"6\" fill=\"#139a62\"/><rect x=\"-4\" y=\"-27\" width=\"8\" height=\"8\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\" transform=\"rotate(0)\"/><rect x=\"-4\" y=\"-27\" width=\"8\" height=\"8\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\" transform=\"rotate(60)\"/><rect x=\"-4\" y=\"-27\" width=\"8\" height=\"8\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\" transform=\"rotate(120)\"/><rect x=\"-4\" y=\"-27\" width=\"8\" height=\"8\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\" transform=\"rotate(180)\"/><rect x=\"-4\" y=\"-27\" width=\"8\" height=\"8\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\" transform=\"rotate(240)\"/><rect x=\"-4\" y=\"-27\" width=\"8\" height=\"8\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\" transform=\"rotate(300)\"/></g></svg>","ciclo":"<svg viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Ciclo do robô: percebe com sensores, decide com o programa e age com motores\"><circle cx=\"60\" cy=\"80\" r=\"46\" fill=\"#b393ea\"/><g transform=\"translate(60 80)\"><path d=\"M-22 0s9-14 22-14 22 14 22 14-9 14-22 14-22-14-22-14z\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle r=\"6\" fill=\"#5a2d91\"/></g><text x=\"60\" y=\"150\" fill=\"currentColor\" font-family=\"Lexend,sans-serif\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Percebe</text><text x=\"60\" y=\"170\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Sensores</text><circle cx=\"180\" cy=\"80\" r=\"46\" fill=\"#c9f3df\"/><g transform=\"translate(180 80)\"><rect x=\"-16\" y=\"-16\" width=\"32\" height=\"32\" rx=\"5\" fill=\"#1b1724\"/><path d=\"M-10 -22v-6M0 -22v-6M10 -22v-6M-10 22v6M0 22v6M10 22v6M-22 -8h-6M-22 8h-6M22 -8h6M22 8h6\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle r=\"6\" fill=\"#2fd38a\"/></g><text x=\"180\" y=\"150\" fill=\"currentColor\" font-family=\"Lexend,sans-serif\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Decide</text><text x=\"180\" y=\"170\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Programa</text><circle cx=\"300\" cy=\"80\" r=\"46\" fill=\"#ffe9a8\"/><g transform=\"translate(300 80)\"><circle r=\"18\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle r=\"6\" fill=\"#1b1724\"/><path d=\"M0 -18v-6M0 18v6M-18 0h-6M18 0h6M-13 -13l-4 -4M13 13l4 4M13 -13l4 -4M-13 13l-4 4\" stroke=\"#1b1724\" stroke-width=\"4\"/></g><text x=\"300\" y=\"150\" fill=\"currentColor\" font-family=\"Lexend,sans-serif\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Age</text><text x=\"300\" y=\"170\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Motores</text><path d=\"M110 80H124\" stroke=\"#5a2d91\" stroke-width=\"3\" fill=\"none\"/><path d=\"M122 74l10 6-10 6z\" fill=\"#5a2d91\"/><path d=\"M230 80H244\" stroke=\"#5a2d91\" stroke-width=\"3\" fill=\"none\"/><path d=\"M242 74l10 6-10 6z\" fill=\"#5a2d91\"/></svg>","casa":"<svg viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Robótica no dia a dia: porta automática, robô aspirador e braço robótico\"><path d=\"M10 180h340\" stroke=\"#8c8f99\" stroke-width=\"3\"/><g transform=\"translate(70 120)\"><rect x=\"-40\" y=\"-90\" width=\"80\" height=\"150\" fill=\"#dde0e6\" stroke=\"#1b1724\" stroke-width=\"3\"/><rect x=\"-36\" y=\"-80\" width=\"34\" height=\"140\" fill=\"#cfe9ff\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><rect x=\"2\" y=\"-80\" width=\"34\" height=\"140\" fill=\"#cfe9ff\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M-16 -64l-10 10M22 -64l-10 10\" stroke=\"#ffffff\" stroke-width=\"3\"/><rect x=\"-12\" y=\"-102\" width=\"24\" height=\"10\" rx=\"3\" fill=\"#1b1724\"/><circle cx=\"0\" cy=\"-97\" r=\"3\" fill=\"#2fd38a\"/><path d=\"M-10 -86q10 10 20 0\" stroke=\"#2fd38a\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"3 3\"/></g><text x=\"70\" y=\"196\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Porta automática</text>\n  <g transform=\"translate(200 156)\"><ellipse cx=\"0\" cy=\"14\" rx=\"48\" ry=\"8\" fill=\"#00000018\"/><path d=\"M-44 6q0-26 44-26t44 26v4h-88z\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><rect x=\"-44\" y=\"6\" width=\"88\" height=\"10\" rx=\"4\" fill=\"#5a2d91\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"-8\" r=\"6\" fill=\"#2fd38a\" stroke=\"#1b1724\" stroke-width=\"2\"/><path d=\"M52 -6q8 8 0 16M60 -12q14 14 0 28\" stroke=\"#5a2d91\" stroke-width=\"2.5\" fill=\"none\"/></g><text x=\"200\" y=\"196\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Robô aspirador</text>\n  <g transform=\"translate(305 140)\" stroke=\"#1b1724\" stroke-width=\"3\" stroke-linejoin=\"round\"><rect x=\"-22\" y=\"20\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#8c8f99\"/><path d=\"M0 20V-6l-28-26\" fill=\"none\" stroke=\"#ffc928\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M0 20V-6l-28-26\" fill=\"none\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"-6\" r=\"7\" fill=\"#ffffff\"/><path d=\"M-34 -40l-10 -6M-34 -26l-12 2\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><text x=\"305\" y=\"196\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Braço robótico</text></svg>","heroAlg":"<svg viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Passos numerados de 1 a 4 subindo como uma escada\"><circle cx=\"180\" cy=\"124\" r=\"100\" fill=\"#b393ea\" opacity=\".35\"/><g transform=\"translate(70 150)\"><rect x=\"-30\" y=\"-24\" width=\"60\" height=\"48\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><text x=\"0\" y=\"8\" fill=\"#1b1724\" font-family=\"Lexend,sans-serif\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\">1</text></g><g transform=\"translate(144 120)\"><rect x=\"-30\" y=\"-24\" width=\"60\" height=\"48\" rx=\"12\" fill=\"#b393ea\" stroke=\"#1b1724\" stroke-width=\"3\"/><text x=\"0\" y=\"8\" fill=\"#1b1724\" font-family=\"Lexend,sans-serif\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\">2</text></g><g transform=\"translate(218 90)\"><rect x=\"-30\" y=\"-24\" width=\"60\" height=\"48\" rx=\"12\" fill=\"#c9f3df\" stroke=\"#1b1724\" stroke-width=\"3\"/><text x=\"0\" y=\"8\" fill=\"#1b1724\" font-family=\"Lexend,sans-serif\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\">3</text></g><g transform=\"translate(292 60)\"><rect x=\"-30\" y=\"-24\" width=\"60\" height=\"48\" rx=\"12\" fill=\"#ffe9a8\" stroke=\"#1b1724\" stroke-width=\"3\"/><text x=\"0\" y=\"8\" fill=\"#1b1724\" font-family=\"Lexend,sans-serif\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\">4</text></g><path d=\"M92 120q20-40 46-30M166 92q20-40 46-30M240 64q20-40 46-30\" stroke=\"#5a2d91\" stroke-width=\"3\" fill=\"none\" stroke-dasharray=\"5 5\"/></svg>","sanduiche":"<svg viewBox=\"0 0 360 210\" role=\"img\" aria-label=\"Algoritmo do sanduíche em 4 passos: pão, queijo, alface, pão\"><g transform=\"translate(50 70)\"><rect x=\"-38\" y=\"-50\" width=\"76\" height=\"120\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"-30\" r=\"13\" fill=\"#5a2d91\"/><text x=\"0\" y=\"-25\" fill=\"#fff\" font-family=\"Lexend,sans-serif\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">1</text><g transform=\"translate(0 16)\"><path d=\"M-30 6q0-24 30-24t30 24v8h-60z\" fill=\"#e8b46a\" stroke=\"#1b1724\" stroke-width=\"3\"/></g><text x=\"0\" y=\"58\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Pão</text></g><g transform=\"translate(137 70)\"><rect x=\"-38\" y=\"-50\" width=\"76\" height=\"120\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"-30\" r=\"13\" fill=\"#5a2d91\"/><text x=\"0\" y=\"-25\" fill=\"#fff\" font-family=\"Lexend,sans-serif\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">2</text><g transform=\"translate(0 16)\"><path d=\"M-30 -4h60l-6 14h-48z\" fill=\"#ffc928\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle cx=\"-6\" cy=\"3\" r=\"3\" fill=\"#e0a300\"/></g><text x=\"0\" y=\"58\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Queijo</text></g><g transform=\"translate(224 70)\"><rect x=\"-38\" y=\"-50\" width=\"76\" height=\"120\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"-30\" r=\"13\" fill=\"#5a2d91\"/><text x=\"0\" y=\"-25\" fill=\"#fff\" font-family=\"Lexend,sans-serif\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">3</text><g transform=\"translate(0 16)\"><path d=\"M-32 0q8-12 16 0q8-12 16 0q8-12 16 0q8-12 16 0q-32 14-64 0z\" fill=\"#2fd38a\" stroke=\"#1b1724\" stroke-width=\"3\"/></g><text x=\"0\" y=\"58\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Alface</text></g><g transform=\"translate(311 70)\"><rect x=\"-38\" y=\"-50\" width=\"76\" height=\"120\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"-30\" r=\"13\" fill=\"#5a2d91\"/><text x=\"0\" y=\"-25\" fill=\"#fff\" font-family=\"Lexend,sans-serif\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">4</text><g transform=\"translate(0 16)\"><path d=\"M-30 -8h60v8q0 18-30 18t-30-18z\" fill=\"#e8b46a\" stroke=\"#1b1724\" stroke-width=\"3\"/></g><text x=\"0\" y=\"58\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" >Pão</text></g><path d=\"M88 70H91\" stroke=\"#5a2d91\" stroke-width=\"3\" fill=\"none\"/><path d=\"M89 64l10 6-10 6z\" fill=\"#5a2d91\"/><path d=\"M175 70H178\" stroke=\"#5a2d91\" stroke-width=\"3\" fill=\"none\"/><path d=\"M176 64l10 6-10 6z\" fill=\"#5a2d91\"/><path d=\"M262 70H265\" stroke=\"#5a2d91\" stroke-width=\"3\" fill=\"none\"/><path d=\"M263 64l10 6-10 6z\" fill=\"#5a2d91\"/><text x=\"180\" y=\"180\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\">Montar um sanduíche: a ordem importa!</text></svg>","heroTipos":"<svg viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Robô de caixa de papelão e uma placa de circuito programável\"><circle cx=\"180\" cy=\"124\" r=\"100\" fill=\"#b393ea\" opacity=\".35\"/><g transform=\"translate(110 150)\"><rect x=\"-44\" y=\"-60\" width=\"88\" height=\"80\" rx=\"4\" fill=\"#d9a066\" stroke=\"#1b1724\" stroke-width=\"3\"/><path d=\"M-44 -60l12-14h88l-12 14M44 -60l12-14v80l-12 14\" fill=\"#c88a4f\" stroke=\"#1b1724\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"-16\" cy=\"-28\" r=\"10\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle cx=\"16\" cy=\"-28\" r=\"10\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle cx=\"-16\" cy=\"-28\" r=\"4\" fill=\"#1b1724\"/><circle cx=\"16\" cy=\"-28\" r=\"4\" fill=\"#1b1724\"/><path d=\"M-14 2h28\" stroke=\"#1b1724\" stroke-width=\"3\"/><circle cx=\"-30\" cy=\"30\" r=\"10\" fill=\"#1b1724\"/><circle cx=\"30\" cy=\"30\" r=\"10\" fill=\"#1b1724\"/></g>\n  <g transform=\"translate(250 130)\"><rect x=\"-50\" y=\"-36\" width=\"100\" height=\"72\" rx=\"6\" fill=\"#1f7a8c\" stroke=\"#1b1724\" stroke-width=\"3\"/><rect x=\"-40\" y=\"-26\" width=\"16\" height=\"12\" fill=\"#8c8f99\"/><rect x=\"-6\" y=\"-12\" width=\"26\" height=\"26\" rx=\"2\" fill=\"#1b1724\"/><rect x=\"-40\" y=\"26\" width=\"6\" height=\"6\" fill=\"#ffc928\"/><rect x=\"-29\" y=\"26\" width=\"6\" height=\"6\" fill=\"#ffc928\"/><rect x=\"-18\" y=\"26\" width=\"6\" height=\"6\" fill=\"#ffc928\"/><rect x=\"-7\" y=\"26\" width=\"6\" height=\"6\" fill=\"#ffc928\"/><rect x=\"4\" y=\"26\" width=\"6\" height=\"6\" fill=\"#ffc928\"/><rect x=\"15\" y=\"26\" width=\"6\" height=\"6\" fill=\"#ffc928\"/><rect x=\"26\" y=\"26\" width=\"6\" height=\"6\" fill=\"#ffc928\"/><rect x=\"37\" y=\"26\" width=\"6\" height=\"6\" fill=\"#ffc928\"/><circle cx=\"34\" cy=\"-22\" r=\"4\" fill=\"#2fd38a\"/></g></svg>","tipos":"<svg viewBox=\"0 0 360 260\" role=\"img\" aria-label=\"Seis jeitos de fazer robótica, cada um com um desenho\"><rect x=\"6\" y=\"12\" width=\"108\" height=\"104\" rx=\"16\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><g transform=\"translate(60 54) scale(1.3)\"><rect x=\"-20\" y=\"-18\" width=\"40\" height=\"34\" rx=\"3\" fill=\"#d9a066\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><circle cx=\"-8\" cy=\"-4\" r=\"5\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2\"/><circle cx=\"8\" cy=\"-4\" r=\"5\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2\"/><circle cx=\"-12\" cy=\"20\" r=\"5\" fill=\"#1b1724\"/><circle cx=\"12\" cy=\"20\" r=\"5\" fill=\"#1b1724\"/></g><text x=\"60\" y=\"100\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-size=\"12\">Maker e sucata</text><rect x=\"126\" y=\"12\" width=\"108\" height=\"104\" rx=\"16\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><g transform=\"translate(180 54) scale(1.3)\"><rect x=\"-22\" y=\"-8\" width=\"44\" height=\"22\" rx=\"3\" fill=\"#ff6b5e\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><rect x=\"-16\" y=\"-15\" width=\"8\" height=\"7\" rx=\"2\" fill=\"#ff6b5e\" stroke=\"#1b1724\" stroke-width=\"2\"/><rect x=\"-4\" y=\"-15\" width=\"8\" height=\"7\" rx=\"2\" fill=\"#ff6b5e\" stroke=\"#1b1724\" stroke-width=\"2\"/><rect x=\"8\" y=\"-15\" width=\"8\" height=\"7\" rx=\"2\" fill=\"#ff6b5e\" stroke=\"#1b1724\" stroke-width=\"2\"/></g><text x=\"180\" y=\"100\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-size=\"12\">Peças de encaixe</text><rect x=\"246\" y=\"12\" width=\"108\" height=\"104\" rx=\"16\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><g transform=\"translate(300 54) scale(1.3)\"><rect x=\"-24\" y=\"-16\" width=\"48\" height=\"32\" rx=\"3\" fill=\"#1f7a8c\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><rect x=\"-4\" y=\"-6\" width=\"14\" height=\"14\" fill=\"#1b1724\"/><rect x=\"-20\" y=\"-14\" width=\"4\" height=\"4\" fill=\"#ffc928\"/><rect x=\"-13\" y=\"-14\" width=\"4\" height=\"4\" fill=\"#ffc928\"/><rect x=\"-6\" y=\"-14\" width=\"4\" height=\"4\" fill=\"#ffc928\"/><rect x=\"1\" y=\"-14\" width=\"4\" height=\"4\" fill=\"#ffc928\"/><rect x=\"8\" y=\"-14\" width=\"4\" height=\"4\" fill=\"#ffc928\"/><rect x=\"15\" y=\"-14\" width=\"4\" height=\"4\" fill=\"#ffc928\"/></g><text x=\"300\" y=\"100\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-size=\"12\">Arduino</text><rect x=\"6\" y=\"132\" width=\"108\" height=\"104\" rx=\"16\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><g transform=\"translate(60 174) scale(1.3)\"><rect x=\"-24\" y=\"-18\" width=\"48\" height=\"36\" rx=\"5\" fill=\"#1b1724\"/><rect x=\"-11\" y=\"-12\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><rect x=\"-11\" y=\"-7\" width=\"3\" height=\"3\" fill=\"#ff6b5e\"/><rect x=\"-11\" y=\"-2\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><rect x=\"-11\" y=\"3\" width=\"3\" height=\"3\" fill=\"#ff6b5e\"/><rect x=\"-11\" y=\"8\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><rect x=\"-6\" y=\"-12\" width=\"3\" height=\"3\" fill=\"#ff6b5e\"/><rect x=\"-6\" y=\"-7\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><rect x=\"-6\" y=\"-2\" width=\"3\" height=\"3\" fill=\"#ff6b5e\"/><rect x=\"-6\" y=\"3\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><rect x=\"-6\" y=\"8\" width=\"3\" height=\"3\" fill=\"#ff6b5e\"/><rect x=\"-1\" y=\"-12\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><rect x=\"-1\" y=\"-7\" width=\"3\" height=\"3\" fill=\"#ff6b5e\"/><rect x=\"-1\" y=\"-2\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><rect x=\"-1\" y=\"3\" width=\"3\" height=\"3\" fill=\"#ff6b5e\"/><rect x=\"-1\" y=\"8\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><rect x=\"4\" y=\"-12\" width=\"3\" height=\"3\" fill=\"#ff6b5e\"/><rect x=\"4\" y=\"-7\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><rect x=\"4\" y=\"-2\" width=\"3\" height=\"3\" fill=\"#ff6b5e\"/><rect x=\"4\" y=\"3\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><rect x=\"4\" y=\"8\" width=\"3\" height=\"3\" fill=\"#ff6b5e\"/><rect x=\"9\" y=\"-12\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><rect x=\"9\" y=\"-7\" width=\"3\" height=\"3\" fill=\"#ff6b5e\"/><rect x=\"9\" y=\"-2\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><rect x=\"9\" y=\"3\" width=\"3\" height=\"3\" fill=\"#ff6b5e\"/><rect x=\"9\" y=\"8\" width=\"3\" height=\"3\" fill=\"#5a1f1f\"/><circle cx=\"-18\" cy=\"0\" r=\"3\" fill=\"#8c8f99\"/><circle cx=\"18\" cy=\"0\" r=\"3\" fill=\"#8c8f99\"/></g><text x=\"60\" y=\"220\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-size=\"12\">Placa com LEDs</text><rect x=\"126\" y=\"132\" width=\"108\" height=\"104\" rx=\"16\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><g transform=\"translate(180 174) scale(1.3)\"><circle cx=\"-10\" cy=\"4\" r=\"13\" fill=\"#ff6b5e\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M-10 -9q2-8 8-8\" stroke=\"#139a62\" stroke-width=\"3\" fill=\"none\"/><path d=\"M4 4h16\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><rect x=\"18\" y=\"-2\" width=\"10\" height=\"12\" rx=\"2\" fill=\"#8c8f99\" stroke=\"#1b1724\" stroke-width=\"2\"/></g><text x=\"180\" y=\"220\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-size=\"12\">Frutas como teclas</text><rect x=\"246\" y=\"132\" width=\"108\" height=\"104\" rx=\"16\" fill=\"#ffffff\" stroke=\"#dde0e6\" stroke-width=\"2\"/><g transform=\"translate(300 174) scale(1.3)\"><rect x=\"-24\" y=\"-18\" width=\"48\" height=\"30\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1b1724\" stroke-width=\"2.5\"/><path d=\"M-30 14h60l-4 6h-52z\" fill=\"#8c8f99\" stroke=\"#1b1724\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M-14 -4h8v-6h8v12h10\" stroke=\"#139a62\" stroke-width=\"2.5\" fill=\"none\"/></g><text x=\"300\" y=\"220\" fill=\"currentColor\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" font-size=\"12\">Simulador on-line</text></svg>"};
+const LS=[{"id":"robotica","t":"O que é robótica?","m":"15 min","ic":"#5a2d91","sum":"O conceito, exemplos do dia a dia, as Três Leis de Asimov e as ferramentas para planejar.","hero":"heroRobotica","intro":"A robótica está em todo lugar: no elevador do prédio, no metrô e até nas fábricas. Nesta aula você vai descobrir o que ela é e como planejar um robô.","secs":[["O que é robótica?","<p>A robótica é um campo que junta <b>engenharia mecânica, elétrica, eletrônica e computação</b> para criar e operar sistemas automáticos: os robôs.</p><p>Por isso dizemos que a robótica é <b>multidisciplinar</b>: para fazer um robô, precisamos de várias áreas trabalhando juntas.</p>","areas"],["Exemplos no dia a dia","<p>Muitas máquinas que usamos todos os dias funcionam com robótica:</p><ul><li><b>Elevador:</b> sobe e desce sozinho e para no andar certo.</li><li><b>Guindaste:</b> levanta peças muito pesadas nas construções.</li><li><b>Metrô:</b> alguns andam e param nas estações de forma automática.</li></ul>","exemplos"],["Isaac Asimov","<p>Isaac Asimov foi um escritor de ficção científica, famoso pelos livros <b>\"Eu, Robô\"</b> e pela série <b>\"Robôs\"</b>.</p><p>Nos seus livros, ele pensou em como pessoas e máquinas deveriam conviver, e criou as <b>Três Leis da Robótica</b>. As ideias dele inspiram até hoje histórias e o desenvolvimento da inteligência artificial.</p>","livro"],["As Três Leis da Robótica","<ol><li><b>1ª Lei:</b> um robô não pode ferir um ser humano, nem deixar que um ser humano sofra algum mal.</li><li><b>2ª Lei:</b> um robô deve obedecer às ordens dos seres humanos, menos quando essas ordens vão contra a 1ª Lei.</li><li><b>3ª Lei:</b> um robô deve proteger a si mesmo, desde que isso não vá contra a 1ª ou a 2ª Lei.</li></ol>","leis"],["Algoritmo","<p>Algoritmo é um <b>conjunto de passos bem definidos</b> que mostram como resolver um problema ou fazer uma atividade.</p><p>Todo robô precisa de um algoritmo: é ele que diz o que fazer, em que ordem.</p>","algoritmo"],["Fluxograma","<p>O fluxograma é um <b>desenho de um algoritmo</b>. Ele usa símbolos e setas para mostrar a sequência de passos.</p><ul><li><b>Retângulo arredondado:</b> o começo.</li><li><b>Losango:</b> uma pergunta, com caminhos para \"sim\" e \"não\".</li><li><b>Retângulo:</b> uma ação.</li></ul><p>Veja ao lado o fluxograma de uma lâmpada que não acende.</p>","fluxo"],["Diagrama","<p>O diagrama é um <b>desenho com formas geométricas e linhas</b> que mostra como as partes de um sistema ou de uma ideia se ligam.</p><p>No exemplo, o diagrama mostra as partes de um robô: sensores, controlador e motores.</p>","diagrama"],["Desafio: Eu e o robô","<p>Em dupla, um é o <b>programador</b> e o outro é o <b>robô</b>, de olhos vendados.</p><ul><li><b>Tempo:</b> 15 minutos.</li><li>Cada dupla recebe 1 folha com a imagem que deve ser reproduzida e 1 folha em branco.</li><li>Só o aluno vendado desenha.</li><li>O programador dá instruções claras, passo a passo.</li></ul><p>Depois, troquem de lugar! Os desenhos ficaram iguais?</p>","desafio"]],"quiz":[["A robótica junta quais áreas?",["Mecânica, elétrica, eletrônica e computação","Só desenho e pintura","Só matemática"],0,"A robótica é multidisciplinar: junta várias áreas para criar robôs."],["Qual destes é um exemplo de robótica no dia a dia?",["Lápis","Elevador","Bola de futebol"],1,"Elevador, guindaste e metrô usam sistemas automáticos."],["Quem criou as Três Leis da Robótica?",["Albert Einstein","Santos Dumont","Isaac Asimov"],2,"Isaac Asimov foi um escritor de ficção científica, autor de \"Eu, Robô\"."],["Pela 1ª Lei da Robótica, um robô...",["não pode ferir um ser humano","deve proteger a si mesmo antes de tudo","pode desobedecer qualquer ordem"],0,"A 1ª Lei é a mais importante: proteger as pessoas."],["Pela 2ª Lei, um robô deve...",["fazer só o que quiser","obedecer às pessoas, se isso não ferir ninguém","proteger só a si mesmo"],1,"A 2ª Lei vem depois da 1ª: obedecer, mas sem ferir ninguém."],["O que é um algoritmo?",["Um tipo de motor","Um sensor","Um conjunto de passos bem definidos"],2,"Algoritmo é o passo a passo para resolver um problema."],["No fluxograma, o losango representa...",["uma pergunta, com caminhos \"sim\" e \"não\"","o fim do programa","um motor"],0,"O losango é o lugar das decisões."],["No desafio \"Eu e o robô\", quem desenha?",["O programador","O aluno vendado, que faz o papel de robô","A professora"],1,"O robô só faz o que o programador manda, passo a passo."]],"icon":"<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 27h12M11 27v-6l6-8 7 3\"/><circle cx=\"11\" cy=\"21\" r=\"2\"/><circle cx=\"17\" cy=\"13\" r=\"2\"/><path d=\"M24 16l3-3M24 16l3 3\"/></svg>"},{"id":"robo","t":"O que é um robô?","m":"10 min","ic":"#5a2d91","sum":"Como um robô funciona: perceber, decidir e agir. E onde encontramos robôs no dia a dia.","hero":"heroRobo","intro":"Nem todo robô tem braços, pernas e cara de gente. Vamos descobrir o que faz uma máquina ser um robô.","secs":[["Perceber, decidir e agir","<p>Um robô é uma máquina que faz três coisas:</p><ul><li><b>Percebe</b> o mundo com sensores, como os nossos olhos e ouvidos.</li><li><b>Decide</b> o que fazer usando um programa, como o nosso cérebro.</li><li><b>Age</b> com motores, que movem rodas, braços e garras.</li></ul><p>Esse ciclo se repete o tempo todo enquanto o robô está ligado.</p>","ciclo"],["Robótica no dia a dia","<p>Os robôs estão mais perto do que parece:</p><ul><li><b>Porta automática:</b> o sensor percebe a pessoa e o motor abre a porta.</li><li><b>Robô aspirador:</b> percebe os móveis e muda de caminho sozinho.</li><li><b>Braço robótico:</b> monta carros e outros produtos nas fábricas.</li><li>E até a <b>máquina de lavar</b>, que segue um programa sozinha.</li></ul>","casa"]],"exp":"Procure em casa ou na rua máquinas que percebem e agem sozinhas, como um portão automático ou uma torneira com sensor. Qual é o sensor delas?","quiz":[["Quais são as três coisas que um robô faz?",["Come, dorme e brinca","Percebe, decide e age","Liga, desliga e quebra"],1,"Sensores percebem, o programa decide e os motores agem."],["Que parte do robô funciona como os nossos sentidos?",["Os sensores","As rodas","A bateria"],0,"Sensores são como olhos, ouvidos e tato do robô."],["O que funciona como o cérebro do robô?",["O motor","A roda","O programa"],2,"O programa decide o que o robô vai fazer."],["Qual destes é um robô do dia a dia?",["Uma cadeira","Um robô aspirador que desvia dos móveis","Um livro"],1,"Ele percebe os móveis, decide o caminho e se move sozinho."],["Uma porta automática abre quando alguém chega. Quem percebe a pessoa?",["O sensor","O motor","A maçaneta"],0,"O sensor percebe, e o motor abre a porta."]],"icon":"<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"10\" width=\"18\" height=\"14\" rx=\"4\"/><circle cx=\"12.5\" cy=\"17\" r=\"1.8\"/><circle cx=\"19.5\" cy=\"17\" r=\"1.8\"/><path d=\"M16 10V5\"/></svg>"},{"id":"algoritmo","t":"Algoritmo no dia a dia","m":"8 min","ic":"#5a2d91","sum":"O passo a passo que usamos todos os dias, e por que a ordem dos passos importa.","hero":"heroAlg","intro":"Você usa algoritmos todos os dias, mesmo sem perceber: para escovar os dentes, se arrumar para a escola ou fazer um lanche.","secs":[["O que é algoritmo?","<p>Algoritmo é um <b>passo a passo para resolver um problema</b>. Uma receita de bolo é um algoritmo!</p><p>Na robótica, a <b>ordem</b> dos passos é muito importante: o robô faz exatamente o que mandamos, nem mais, nem menos.</p>","sanduiche"],["Quando a ordem muda","<p>Imagine colocar o queijo antes do pão, ou escovar os dentes antes de colocar a pasta. Não dá certo!</p><p>Por isso, antes de programar, pensamos: <b>qual é o primeiro passo? E o próximo?</b> Se o robô errar, procuramos o passo que está faltando ou fora do lugar.</p>",null]],"exp":"Escreva o algoritmo para fazer um sanduíche. Depois peça para alguém seguir só o que está escrito. Faltou algum passo?","quiz":[["O que é um algoritmo?",["Um passo a passo para resolver um problema","Uma peça do robô","Um tipo de bateria"],0,"Algoritmo é a sequência de passos."],["Por que a ordem dos passos é importante?",["Porque o robô adivinha o que queremos","Porque o robô faz exatamente o que mandamos","A ordem não importa"],1,"Se a ordem estiver errada, o resultado também fica errado."],["Qual destes é um algoritmo?",["Uma bola","Uma cor","Uma receita de bolo"],2,"A receita diz o que fazer, passo a passo."],["No sanduíche, o que vem logo depois do primeiro pão?",["O queijo","O outro pão","Nada"],0,"Seguindo o nosso algoritmo: pão, queijo, alface e pão."]],"icon":"<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 9h13M11 16h13M11 23h13\"/><circle cx=\"6.5\" cy=\"9\" r=\"1.2\"/><circle cx=\"6.5\" cy=\"16\" r=\"1.2\"/><circle cx=\"6.5\" cy=\"23\" r=\"1.2\"/></svg>"},{"id":"tipos","t":"Tipos de robótica: dá para fazer em casa!","m":"10 min","ic":"#5a2d91","sum":"Sucata, peças de encaixe, Arduino, micro:bit, Makey Makey e simuladores.","hero":"heroTipos","intro":"Não precisa de laboratório para começar. Existem vários jeitos de fazer robótica, dos mais simples aos mais avançados.","secs":[["Jeitos de fazer robótica","<ul><li><b>Maker e sucata:</b> papelão, tampinhas, palitos, motorzinho e pilha. Barato e ótimo para começar a criar.</li><li><b>Kits de peças de encaixe:</b> como os kits LEGO educacionais, com motores, sensores e programação em blocos. Muito usados em competições como a FLL.</li><li><b>Arduino:</b> uma placa programável para ligar LEDs, sensores e motores. Dá para programar em blocos ou em código.</li><li><b>micro:bit:</b> uma plaquinha que já vem com LEDs, botões e sensores. Programa em blocos direto no navegador.</li><li><b>Makey Makey:</b> transforma objetos que conduzem eletricidade, como frutas e massinha, em teclas do computador.</li><li><b>Simuladores:</b> sites como o Tinkercad deixam montar circuitos e programar sem ter nenhum material em casa.</li></ul>","tipos"]],"exp":"Junte sucata em casa (caixas, tampinhas, rolinhos) e desenhe o robô que você montaria. Que sensores e motores ele teria? Se for usar pilhas e fios, peça ajuda a um adulto.","quiz":[["Dá para fazer robótica com papelão, tampinhas e um motorzinho?",["Sim, é a robótica maker e de sucata","Não, só com kits caros","Só em fábricas"],0,"Com criatividade, dá para começar com materiais simples."],["Qual placa já vem com LEDs, botões e sensores?",["Makey Makey","micro:bit","Papelão"],1,"O micro:bit é ótimo para começar a programar."],["O que o Makey Makey faz?",["Faz o robô voar","Mede a temperatura","Transforma objetos, como frutas, em teclas do computador"],2,"Ele usa objetos que conduzem eletricidade como botões."],["Para que serve um simulador como o Tinkercad?",["Montar circuitos e programar sem ter o material","Cozinhar","Jogar futebol"],0,"O simulador deixa testar tudo no computador."]],"icon":"<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 4 27 10v12L16 28 5 22V10z\"/><path d=\"M5 10l11 6 11-6M16 16v12\"/></svg>"},{"id":"sensores","t":"Sensores: os sentidos do robô","m":"10 min","ic":"#5a2d91","icon":"<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16z\"/><circle cx=\"16\" cy=\"16\" r=\"3.5\"/></svg>","sum":"Toque, cor, distância, infravermelho, luz, som, temperatura, giroscópio e umidade.","locked":true,"qn":4},{"id":"controladores","t":"Controladores e atuadores","m":"10 min","ic":"#5a2d91","icon":"<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"9\" width=\"14\" height=\"14\" rx=\"2\"/><path d=\"M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4\"/></svg>","sum":"O cérebro e os músculos do robô: placas, motores, servos, LEDs e buzzer.","locked":true,"qn":4},{"id":"repetir","t":"Repetir e decidir","m":"8 min","ic":"#5a2d91","icon":"<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 12a9 9 0 1 0 1.5 7\"/><path d=\"M25 5v7h-7\"/></svg>","sum":"Laços de repetição e o \"se... então\" que faz o robô tomar decisões.","locked":true,"qn":3},{"id":"circuitos","t":"Circuitos elétricos","m":"15 min","ic":"#5a2d91","icon":"<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22q-6-4-6-10a10 10 0 0 1 20 0q0 6-6 10v3h-8z\"/><path d=\"M13 29h6M14 15l2 3 2-3\"/></svg>","sum":"Circuito aberto e fechado, tensão e corrente, série e paralelo, componentes e segurança.","locked":true,"qn":8}];
+// ---- Área do aluno: login, aulas, jogos, progresso, materiais e recados ----
+const B=window.Backend;
+const STUB=LS.map(l=>l);let unlocked=false,pacoteOk=false,pacoteP=null;
+const lockIco='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fdata=s=>s?new Date(s).toLocaleDateString('pt-BR'):'';
+const ZAPP='5571986802224';
+function loadPacote(){
+  if(pacoteOk)return Promise.resolve(true);
+  if(!pacoteP)pacoteP=B.pacoteAulas().then(d=>{pacoteP=null;if(!d)return false;Object.assign(ART,d.art||{});(d.lessons||[]).forEach(x=>{const i=LS.findIndex(l=>l.id===x.id);if(i>=0)LS[i]=x});pacoteOk=true;cards();return true});
+  return pacoteP;
+}
+function forgetPacote(){pacoteOk=false;STUB.forEach((l,i)=>LS[i]=l)}
+function cards(){
+  $('s-aulas').innerHTML=LS.map(l=>`<a class="lcard" href="#aula-${l.id}"><span class="ai" style="background:${l.ic||'#5a2d91'}">${l.icon||''}</span><span class="lt"><b>${l.t}</b><small>${l.m} · ${l.locked?(l.qn||''):l.quiz.length} perguntas no quiz</small><span>${l.sum}</span></span><span class="go">${l.locked&&!pacoteOk?'Carregando...':'Abrir aula →'}</span></a>`).join('');
+}
+function navBtn(){const b=$('nav-al');if(!b)return;b.textContent=B.user?(B.admin?'Área da professora':'Área do aluno'):'Entrar';b.dataset.go=B.admin?'':'aprenda';b.href=B.admin?'#professora':'#aluno'}
+let alMode='entrar',alMsg='';
+function alRender(){
+  const u=B.user,p=B.profile;unlocked=B.aprovado;navBtn();
+  $('al-demo').hidden=!B.demo;
+  $('al-user').innerHTML=u?`<span>Olá, <b>${esc(p?.nome_aluno||u.email)}</b></span>${B.admin?'<a class="btn o" href="#professora">Área da professora</a>':''}<button class="btn o" id="al-sair">Sair</button>`:'';
+  const show3=(o,w,i)=>{$('al-out').hidden=!o;$('al-wait').hidden=!w;$('al-in').hidden=!i};
+  if(u&&B.recovery){show3(1,0,0);$('al-out').innerHTML=`<form class="al-card" id="al-nova"><h3>Crie uma nova senha</h3><label>Nova senha<input type="password" id="al-n1" autocomplete="new-password" minlength="6" required></label><label>Repita a nova senha<input type="password" id="al-n2" autocomplete="new-password" minlength="6" required></label><button class="btn g">Salvar senha</button><p class="al-msg" id="al-m" aria-live="polite"></p></form>`;return}
+  if(!u){show3(1,0,0);drawOut();forgetPacote();const ae=B.authError;if(ae){const m=$('al-m');if(m)m.textContent=ae}return}
+  if(p&&!p.is_admin&&!p.responsavel){show3(1,0,0);$('al-out').innerHTML=`<form class="al-card" id="al-comp"><h3>Complete o cadastro do aluno</h3><p>Você entrou com <b>${esc(u.email)}</b>. Falta só preencher os dados do aluno para a professora aprovar o acesso.</p>
+  <div class="al-2"><label>Nome do aluno<input id="c-nome" autocomplete="off" required maxlength="120"></label><label>Idade<input id="c-idade" type="number" min="3" max="99" inputmode="numeric" required></label></div>
+  <div class="al-2"><label>Nome do responsável<input id="c-resp" autocomplete="name" required maxlength="120"></label><label>WhatsApp do responsável<input id="c-zap" type="tel" autocomplete="tel" placeholder="(71) 9 0000-0000" required maxlength="30"></label></div>
+  <label class="al-ok"><input type="checkbox" id="c-ok" required><span>Sou o responsável pelo aluno e autorizo o Ìmọ̀ Hub a guardar estes dados (nome, idade, contato e progresso nas atividades) somente para acompanhar as aulas. Posso pedir para corrigir ou apagar os dados a qualquer momento pelo WhatsApp (71) 98680-2224.</span></label>
+  <div class="al-row"><button class="btn g">Salvar cadastro</button><button type="button" class="al-link" id="al-sair2">Usar outra conta</button></div><p class="al-msg" id="al-m" aria-live="polite"></p></form>`;return}
+  if(!B.aprovado){show3(0,1,0);
+    $('al-wait').innerHTML=p&&p.status==='bloqueado'?`<div class="al-card"><h3>Acesso pausado</h3><p>O acesso deste cadastro está pausado. Fale com a professora pelo WhatsApp para saber mais.</p><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/${ZAPP}">Falar com a professora</a></div>`
+    :`<div class="al-card"><h3>Cadastro recebido!</h3><p>Agora é só esperar a professora aprovar. Quando ela aprovar, as aulas, os jogos e o seu progresso aparecem aqui, com este mesmo login.</p><p class="al-hint">Para agilizar, você pode avisar a professora pelo WhatsApp.</p><div class="al-acts"><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/${ZAPP}?text=${encodeURIComponent('Olá, Prof. Mayane! Acabei de fazer o cadastro de '+(p?.nome_aluno||'meu filho(a)')+' na Área do aluno do Ìmọ̀ Hub.')}">Avisar a professora</a><button class="btn o" id="al-recheck">Já fui aprovado? Conferir</button></div></div>`;
+    return}
+  show3(0,0,1);cards();loadPacote();drawProg();drawRecados();
+}
+function drawOut(){
+  const demo=B.demo?`<p class="al-hint"><b>Modo demonstração.</b> Teste com <b>ana@demo.com</b> (aluna aprovada), <b>beto@demo.com</b> (aguardando aprovação) ou <b>professora@demo.com</b>. A senha de todos é <b>demo123</b>.</p>`:'';
+  const tabs=`<div class="al-tabs" role="group" aria-label="Acesso"><button data-al="entrar" aria-pressed="${alMode==='entrar'}">Entrar</button><button data-al="cadastro" aria-pressed="${alMode==='cadastro'}">Cadastrar aluno</button></div>`;
+  let f='';
+  if(alMode==='entrar')f=`<form class="al-card al-login" id="al-login"><h3>Entrar na Área do aluno</h3><p>Entre com a conta Google ou com o e-mail e a senha que a família cadastrou.</p><button type="button" class="al-google" data-google="#aluno"><svg class="al-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Entrar com Google</button><p class="al-ou"><span>ou com e-mail e senha</span></p><label>E-mail<input type="email" id="al-email" autocomplete="email" required></label><label>Senha<input type="password" id="al-senha" autocomplete="current-password" required></label><div class="al-row"><button class="btn g">Entrar</button><button type="button" class="al-link" data-al="esqueci">Esqueci a senha</button></div><p class="al-msg" id="al-m" aria-live="polite">${alMsg}</p>${demo}</form>`;
+  else if(alMode==='esqueci')f=`<form class="al-card" id="al-rec"><h3>Esqueci a senha</h3><p>Digite o e-mail do cadastro. Vamos enviar um link para criar uma senha nova.</p><label>E-mail<input type="email" id="al-email" autocomplete="email" required></label><button class="btn g">Enviar link</button><p class="al-msg" id="al-m" aria-live="polite"></p><button type="button" class="al-link" data-al="entrar">Voltar para Entrar</button></form>`;
+  else f=`<form class="al-card" id="al-cad"><h3>Cadastro do aluno</h3><div class="al-aviso"><b>Importante:</b> o cadastro é feito pelo responsável depois de fechar um plano de aulas ou de curso com a professora. Com o plano fechado, a professora aprova o acesso. Ainda não fechou o seu? <a href="https://wa.me/5571986802224?text=${encodeURIComponent('Olá, Prof. Mayane! Quero saber sobre os planos de aulas de robótica.')}" target="_blank" rel="noopener">Fale com a professora pelo WhatsApp</a>.</div><p>Use um e-mail que o responsável e o aluno consigam acessar. O ideal é uma conta Google (Gmail), mas qualquer e-mail funciona.</p><button type="button" class="al-google" data-google="#aluno"><svg class="al-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Cadastrar com a conta Google</button><p class="al-ou"><span>ou cadastre com e-mail e senha</span></p>
+  <div class="al-2"><label>Nome do aluno<input id="c-nome" autocomplete="off" required maxlength="120"></label><label>Idade<input id="c-idade" type="number" min="3" max="99" inputmode="numeric" required></label></div>
+  <div class="al-2"><label>Nome do responsável<input id="c-resp" autocomplete="name" required maxlength="120"></label><label>WhatsApp do responsável<input id="c-zap" type="tel" autocomplete="tel" placeholder="(71) 9 0000-0000" required maxlength="30"></label></div>
+  <label>E-mail do responsável (vai ser o login)<input id="c-email" type="email" autocomplete="email" required></label>
+  <div class="al-2"><label>Crie uma senha<input id="c-s1" type="password" autocomplete="new-password" minlength="6" required></label><label>Repita a senha<input id="c-s2" type="password" autocomplete="new-password" minlength="6" required></label></div>
+  <label class="al-ok"><input type="checkbox" id="c-ok" required><span>Sou o responsável pelo aluno e autorizo o Ìmọ̀ Hub a guardar estes dados (nome, idade, contato e progresso nas atividades) somente para acompanhar as aulas. Posso pedir para corrigir ou apagar os dados a qualquer momento pelo WhatsApp (71) 98680-2224.</span></label>
+  <button class="btn g">Enviar cadastro</button><p class="al-msg" id="al-m" aria-live="polite"></p></form>`;
+  $('al-out').innerHTML=(alMode==='esqueci'?'':tabs)+f;
+}
+async function alSubmit(e){
+  const id=e.target.id;if(!['al-login','al-rec','al-cad','al-nova','al-comp'].includes(id))return;e.preventDefault();
+  const m=$('al-m'),btn=e.target.querySelector('button.btn');const say=t=>{m.textContent=t};
+  btn.disabled=true;say('Um instante...');
+  try{
+    if(id==='al-login'){const r=await B.signIn($('al-email').value.trim(),$('al-senha').value);if(!r.ok)say(r.error);else{alMsg='';}}
+    if(id==='al-rec'){const r=await B.recover($('al-email').value.trim());say(r.ok?'Pronto! Se o e-mail estiver cadastrado, o link chega em alguns minutos. Confira também o spam.':r.error)}
+    if(id==='al-nova'){if($('al-n1').value!==$('al-n2').value){say('As duas senhas estão diferentes.');return}const r=await B.setPassword($('al-n1').value);if(r.ok){B.recovery=false;alRender()}else say(r.error)}
+    if(id==='al-comp'){const r=await B.updateProfile({nome_aluno:$('c-nome').value.trim(),idade:+$('c-idade').value||null,responsavel:$('c-resp').value.trim(),whatsapp:$('c-zap').value.trim(),consentimento:$('c-ok').checked});if(!r.ok)say(r.error||'Não deu certo agora. Tente de novo.');return}
+    if(id==='al-cad'){
+      if($('c-s1').value!==$('c-s2').value){say('As duas senhas estão diferentes.');return}
+      const r=await B.signUp({email:$('c-email').value.trim(),senha:$('c-s1').value,nome_aluno:$('c-nome').value.trim(),idade:$('c-idade').value,responsavel:$('c-resp').value.trim(),whatsapp:$('c-zap').value.trim(),consentimento:$('c-ok').checked});
+      if(!r.ok)say(r.error);
+      else if(r.confirm){alMode='entrar';alMsg=`Cadastro enviado! Enviamos um e-mail para ${$('c-email').value.trim()}: toque no link para confirmar. Depois, a professora aprova o acesso.`;drawOut()}
+      else alRender();
+    }
+  }finally{btn.disabled=false}
+}
+const JOGOS={aula:'Aulas',ponte:'Construa a ponte',circuito:'Circuito elétrico'};
+async function drawProg(){
+  const el=$('s-prog');el.innerHTML='<p class="al-hint">Carregando o seu progresso...</p>';
+  const P=await B.progressoMeu();const by=j=>P.filter(p=>p.jogo===j);
+  const aulas=LS.map(l=>{const p=by('aula').find(x=>x.fase===l.id);const n=l.quiz?l.quiz.length:l.qn;return `<li><span>${l.t}</span><b>${p?`Quiz: ${p.pontos} de ${n||'?'}`:'ainda não feito'}</b></li>`}).join('');
+  const fases=j=>{const f=by(j).map(x=>+x.fase).filter(Boolean).sort((a,b)=>a-b);return f.length?`${f.length} fase${f.length>1?'s':''} concluída${f.length>1?'s':''}: ${f.join(', ')}`:'nenhuma fase ainda'};
+  el.innerHTML=`<div class="al-prog"><div class="al-card"><h3>Aulas</h3><ul class="al-list">${aulas}</ul></div><div class="al-card"><h3>Jogos</h3><ul class="al-list"><li><span>Construa a ponte</span><b>${fases('ponte')}</b></li><li><span>Circuito elétrico</span><b>${fases('circuito')}</b></li></ul><p class="al-hint">O progresso é salvo sozinho quando você termina um quiz de aula ou uma fase dos jogos, com o login aberto.</p></div></div>`;
+}
+async function drawRecados(){
+  const el=$('s-recados');const R=await B.recados();
+  el.innerHTML=R.length?`<ul class="al-rec">${R.map(r=>`<li><small>${fdata(r.created_at)}</small><p>${esc(r.texto)}</p></li>`).join('')}</ul>`:'<p class="al-hint">Nenhum recado por enquanto.</p>';
+  const n=$('sb-recados');if(n)n.textContent=R.length?`Recados (${R.length})`:'Recados';
+}
+$('aprenda').addEventListener('submit',alSubmit);
+$('aprenda').addEventListener('click',async e=>{
+  const t=e.target.closest('[data-al]');if(t){alMode=t.dataset.al;alMsg='';drawOut();return}
+  const gg=e.target.closest('[data-google]');if(gg){B.google(gg.dataset.google);return}
+  if(e.target.closest('#al-sair')||e.target.closest('#al-sair2')){await B.signOut();alMode='entrar';return}
+  if(e.target.closest('#al-recheck')){await B.refresh()}
+});
+window.addEventListener('imo:progresso',e=>{if(B.aprovado){B.salvarProgresso(e.detail.jogo,e.detail.fase,e.detail.pontos).then(()=>{if(!$('s-prog').hidden)drawProg()})}});
+B.ready.then(()=>alRender());
+B.onChange(()=>{alRender();if(!$('aula').hidden){if(location.hash==='#professora')renderProf();else if(curL)renderLesson(curL.id)}});
+
+let LQ={i:-1,s:0,done:false},curL=null;
+function lqDraw(){
+  const m=$('lq');if(!m)return;const q=curL.quiz,s=LQ;
+  if(s.i<0){m.innerHTML=`<h3>Quiz da aula</h3><p>${q.length} perguntas sobre o que você estudou em "${curL.t}".</p><button class="btn g" data-a="go">Começar quiz</button>`;return}
+  if(s.i>=q.length){if(!s.saved){s.saved=1;window.dispatchEvent(new CustomEvent('imo:progresso',{detail:{jogo:'aula',fase:curL.id,pontos:s.s}}))}m.innerHTML=`<h3>Resultado</h3><p class="res">${s.s} de ${q.length}</p><p>${s.s===q.length?'Perfeito! Você aprendeu tudo desta aula.':s.s>=q.length/2?'Muito bem! Releia a aula e tente gabaritar.':'Bom começo! Releia a aula e tente de novo.'}</p><button class="btn g" data-a="re">Refazer quiz</button>`;return}
+  const [t,o]=q[s.i];s.done=false;
+  m.innerHTML=`<p class="qn">Pergunta ${s.i+1} de ${q.length}</p><div class="qbar"><i style="width:${s.i/q.length*100}%"></i></div><p class="qq">${t}</p><div class="opts">${o.map((x,i)=>`<button data-o="${i}">${x}</button>`).join('')}</div><p class="fb" aria-live="polite"></p><button class="btn g" data-a="nx" hidden>${s.i<q.length-1?'Próxima pergunta':'Ver resultado'}</button>`;
+}
+$('aula').addEventListener('click',e=>{
+  const j=e.target.closest('[data-jump]');if(j){e.preventDefault();$(j.dataset.jump).scrollIntoView({behavior:'smooth',block:'center'});return}
+  const m=e.target.closest('#lq');if(!m)return;const s=LQ,q=curL.quiz,a=e.target.closest('[data-a]');
+  if(a){if(a.dataset.a==='go'||a.dataset.a==='re'){s.i=0;s.s=0;s.saved=0}else s.i++;lqDraw();m.querySelector('button')?.focus();return}
+  const b=e.target.closest('[data-o]');if(!b||s.done)return;s.done=true;
+  const c=q[s.i][2],ok=+b.dataset.o===c;if(ok)s.s++;
+  m.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(+x.dataset.o===c)x.classList.add('right')});if(!ok)b.classList.add('wrong');
+  const f=m.querySelector('.fb');f.textContent=(ok?'Acertou! ':'Quase! ')+q[s.i][3];f.className='fb '+(ok?'good':'bad');m.querySelector('[data-a="nx"]').hidden=false;
+});
+
+function renderLesson(id){
+  const i=LS.findIndex(l=>l.id===id);curL=LS[i<0?0:i];const l=curL,prev=LS[i-1],next=LS[i+1];LQ={i:-1,s:0,done:false};
+  const nav=`<div class="lnav">${prev?`<a class="btn o" href="#aula-${prev.id}">← ${prev.t}</a>`:'<span></span>'}${next?`<a class="btn g" href="#aula-${next.id}">Próxima aula: ${next.t} →</a>`:`<a class="btn g" href="#aluno">Ver todas as aulas</a>`}</div>`;
+  if(!B.aprovado){
+    $('aula').innerHTML=`<div class="lhead band"><div class="wrap"><div><a class="back" href="#aluno">← Área do aluno</a><p class="lnum">Aula ${i+1} de ${LS.length} · ${l.m}</p><h2>${l.t}</h2><p>${l.sum}</p></div>
+    <div class="lockbox"><p class="lk">${lockIco} Aula da Área do aluno</p><p>As aulas ficam na Área do aluno. Entre com o e-mail e a senha cadastrados pela família.</p><a class="btn g" href="#aluno">Entrar na Área do aluno</a></div></div></div>`;
+    return;
+  }
+  if(l.locked){
+    $('aula').innerHTML=`<div class="lhead band"><div class="wrap"><div><a class="back" href="#aluno">← Área do aluno</a><p class="lnum">Aula ${i+1} de ${LS.length} · ${l.m}</p><h2>${l.t}</h2><p>${l.sum}</p></div>
+    <div class="lockbox"><p class="lk">Carregando a aula...</p><p id="lload">Buscando o conteúdo no servidor.</p></div></div></div>`;
+    loadPacote().then(ok=>{if(curL&&curL.id===id){if(ok)renderLesson(id);else{const x=$('lload');if(x)x.textContent='Não foi possível carregar esta aula agora. Confira a internet e tente de novo.'}}});
+    return;
+  }
+  $('aula').innerHTML=`<div class="lhead band"><div class="wrap"><div><a class="back" href="#aluno">← Voltar para as aulas</a><p class="lnum">Aula ${i+1} de ${LS.length} · ${l.m}</p><h2>${l.t}</h2><p>${l.intro}</p><a class="btn g" href="#lq" data-jump="lq">Ir para o quiz</a></div><div class="lart">${ART[l.hero]}</div></div></div>
+  <div class="band"><div class="wrap lsecs">${l.secs.map(([h,html,art],j)=>`<section class="lsec${art?'':' noart'}${j%2?' alt':''}"><div class="ltext"><h3>${h}</h3>${html}</div>${art?`<div class="lpic">${ART[art]}</div>`:''}</section>`).join('')}
+  ${l.exp?`<div class="lexp"><h3>Experimente</h3><p>${l.exp}</p></div>`:''}
+  <div class="mq" id="lq"></div>${nav}</div></div>`;
+  lqDraw();
+}
+
+// ---- Área da professora ----
+let pfTab='alunos',pfData=null;
+const ST={pendente:'Aguardando',aprovado:'Aprovado',bloqueado:'Pausado'};
+function renderProf(){
+  curL=null;
+  const head=(sub,extra='')=>`<div class="lhead band"><div class="wrap"><div><a class="back" href="#educacional">← Voltar para o site</a><h2>Área da professora</h2><p>${sub}</p></div>${extra}</div></div>`;
+  if(!B.user){
+    $('aula').innerHTML=head('Entre com o seu e-mail e senha de professora.',`<form class="lockbox" id="pf-login"><p class="lk">${lockIco} Só para a professora</p>${B.demo?'<p>Modo demonstração: use <b>professora@demo.com</b> e a senha <b>demo123</b>.</p>':''}<button type="button" class="al-google" data-google="#professora"><svg class="al-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Entrar com Google</button><p class="al-ou"><span>ou com e-mail e senha</span></p><label class="fl" for="pf-email">E-mail</label><input type="email" id="pf-email" autocomplete="email" required><label class="fl" for="pf-senha">Senha</label><input type="password" id="pf-senha" autocomplete="current-password" required><button class="btn g">Entrar</button><p class="accmsg" id="pf-m" aria-live="polite"></p></form>`);
+    return;
+  }
+  if(!B.admin){$('aula').innerHTML=head('Esta área é só da professora.',`<div class="lockbox"><p>Você entrou como <b>${esc(B.user.email)}</b>, que não é a conta da professora.</p><button class="btn o" id="pf-sair">Sair</button></div>`);return}
+  const T=[['alunos','Alunos'],['agend','Agendamentos'],['pedidos','Pedidos da loja'],['prog','Progresso'],['recados','Recados']];
+  $('aula').innerHTML=head(`Olá, Prof. May! Aqui você aprova os alunos, vê os pedidos e baixa tudo em planilha.${B.demo?' <b>(modo demonstração)</b>':''}`,`<div class="lockbox"><p class="lk">Planilha</p><p>Baixe todos os dados em um arquivo do Excel, com uma aba para cada tipo.</p><button class="btn g" id="pf-xlsx">Baixar planilha (Excel)</button><button class="btn o" id="pf-sair" style="margin-top:10px">Sair</button><p class="accmsg" id="pf-xm" aria-live="polite"></p></div>`)+
+  `<div class="band"><div class="wrap"><div class="subs pf-subs" role="tablist">${T.map(([k,n])=>`<button role="tab" data-pf="${k}" aria-selected="${k===pfTab}">${n}<span id="pfn-${k}"></span></button>`).join('')}</div><div id="pf-body"><p class="al-hint">Carregando...</p></div></div></div>`;
+  pfLoad();
+}
+async function pfLoad(){
+  const [alunos,agend,pedidos,prog,recados]=await Promise.all([B.alunos(),B.agendamentos(),B.pedidos(),B.progressoTodos(),B.recados()]);
+  pfData={alunos,agend,pedidos,prog,recados};
+  const pend=alunos.filter(a=>a.status==='pendente'&&!a.is_admin).length;const n=$('pfn-alunos');if(n)n.textContent=pend?` (${pend} novo${pend>1?'s':''})`:'';
+  pfDraw();
+}
+const tbl=(cols,rows)=>`<div class="pf-tw"><table class="pf-t"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${cols.length}">Nada por aqui ainda.</td></tr>`}</tbody></table></div>`;
+const zapLink=n=>{const d=String(n||'').replace(/\D/g,'');return d?`<a href="https://wa.me/${d.length<=11?'55'+d:d}" target="_blank" rel="noopener">${esc(n)}</a>`:''};
+function pfDraw(){
+  const b=$('pf-body');if(!b||!pfData)return;const D=pfData;
+  document.querySelectorAll('[data-pf]').forEach(x=>x.setAttribute('aria-selected',x.dataset.pf===pfTab));
+  const nome=id=>{const a=D.alunos.find(x=>x.id===id);return a?esc(a.nome_aluno||a.email):'—'};
+  if(pfTab==='alunos'){
+    const A=D.alunos.filter(a=>!a.is_admin).sort((x,y)=>(x.status==='pendente'?0:1)-(y.status==='pendente'?0:1));
+    b.innerHTML=`<p class="al-hint">Novos cadastros chegam como <b>Aguardando</b>. Toque em <b>Aprovar</b> para liberar as aulas e os jogos daquele aluno.</p>`+tbl(['Aluno','Idade','Responsável','WhatsApp','E-mail','Cadastro','Situação',''],A.map(a=>`<tr><td><b>${esc(a.nome_aluno)}</b></td><td>${esc(a.idade)}</td><td>${esc(a.responsavel)}</td><td>${zapLink(a.whatsapp)}</td><td>${esc(a.email)}</td><td>${fdata(a.created_at)}</td><td><span class="pf-st ${a.status}">${ST[a.status]||a.status}</span></td><td><div class="pf-act">${a.status!=='aprovado'?`<button class="btn g" data-st="aprovado" data-id="${a.id}">Aprovar</button>`:''}${a.status!=='bloqueado'?`<button class="btn o" data-st="bloqueado" data-id="${a.id}">Pausar</button>`:''}</div></td></tr>`));
+  }
+  if(pfTab==='agend')b.innerHTML=tbl(['Data','Aluno','Idade','Responsável','Bairro e cidade','Período','Mensagem'],D.agend.map(a=>`<tr><td>${fdata(a.created_at)}</td><td>${esc(a.nome)}</td><td>${esc(a.idade)}</td><td>${esc(a.responsavel)}</td><td>${esc(a.bairro)}</td><td>${esc(a.preferencia)}</td><td>${esc(a.mensagem)}</td></tr>`))+'<p class="al-hint">Cada pedido de aula experimental feito pelo site fica salvo aqui, além de chegar no seu WhatsApp.</p>';
+  if(pfTab==='pedidos')b.innerHTML=tbl(['Data','Categoria','Item'],D.pedidos.map(p=>`<tr><td>${fdata(p.created_at)}</td><td>${esc(p.produto)}</td><td>${esc(p.item)}</td></tr>`))+'<p class="al-hint">Mostra o que as pessoas tocaram para pedir na loja. A conversa continua no seu WhatsApp.</p>';
+  if(pfTab==='prog'){
+    const A=D.alunos.filter(a=>!a.is_admin&&a.status==='aprovado');
+    b.innerHTML=tbl(['Aluno','Quizzes de aula','Construa a ponte','Circuito elétrico','Última atividade'],A.map(a=>{const P=D.prog.filter(p=>p.user_id===a.id);const c=j=>P.filter(p=>p.jogo===j).length;const last=P.map(p=>p.updated_at).sort().pop();
+      const qz=P.filter(p=>p.jogo==='aula').map(p=>{const l=STUB.find(x=>x.id===p.fase);return `${esc(l?l.t:p.fase)}: ${p.pontos}`}).join('<br>');
+      return `<tr><td><b>${esc(a.nome_aluno)}</b></td><td>${qz||'—'}</td><td>${c('ponte')} fase(s)</td><td>${c('circuito')} fase(s)</td><td>${fdata(last)||'—'}</td></tr>`}));
+  }
+  if(pfTab==='recados')b.innerHTML=`<form id="pf-rec" class="pf-rec"><label for="pf-txt" class="fl">Novo recado para os alunos aprovados</label><textarea id="pf-txt" rows="3" maxlength="1000" required placeholder="Ex.: Na próxima aula vamos montar um robô seguidor de linha!"></textarea><button class="btn g">Publicar recado</button></form><ul class="al-rec">${D.recados.map(r=>`<li><small>${fdata(r.created_at)}</small><p>${esc(r.texto)}</p><button class="btn o" data-delrec="${r.id}">Apagar</button></li>`).join('')||'<li><p>Nenhum recado ainda.</p></li>'}</ul>`;
+}
+// planilha do Excel (.xlsx) feita no próprio navegador
+function crc32(u){let c=~0;for(let i=0;i<u.length;i++){c^=u[i];for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1}return ~c>>>0}
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  const u16=n=>[n&255,n>>8&255],u32=n=>[n&255,n>>8&255,n>>16&255,n>>>24&255];
+  for(const f of files){const name=enc.encode(f.name),data=enc.encode(f.data),crc=crc32(data);
+    const h=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0)]);
+    parts.push(h,name,data);
+    cen.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),name);
+    off+=h.length+name.length+data.length}
+  const cl=cen.reduce((s,x)=>s+x.length,0);
+  const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cl),...u32(off),...u16(0)]);
+  return new Blob([...parts,...cen,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function xlsx(sheets){
+  const x=v=>String(v??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+  const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',RN='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const files=[{name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`},
+  {name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RN}/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+  {name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${NS}" xmlns:r="${RN}"><sheets>${sheets.map((s,i)=>`<sheet name="${x(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`},
+  {name:'xl/_rels/workbook.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${RN}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${RN}/styles" Target="styles.xml"/></Relationships>`},
+  {name:'xl/styles.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${NS}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>`}];
+  sheets.forEach((s,i)=>{
+    const w=s.rows[0].map((_,c)=>Math.min(60,Math.max(10,...s.rows.map(r=>String(r[c]??'').length+2))));
+    files.push({name:`xl/worksheets/sheet${i+1}.xml`,data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${NS}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((v,c)=>`<col min="${c+1}" max="${c+1}" width="${v}" customWidth="1"/>`).join('')}</cols><sheetData>${s.rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{const ref=col(ci)+(ri+1),st=ri===0?' s="1"':'';return typeof v==='number'&&isFinite(v)?`<c r="${ref}"${st}><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${x(v)}</t></is></c>`}).join('')}</row>`).join('')}</sheetData></worksheet>`})});
+  return zipStore(files);
+}
+async function pfPlanilha(){
+  const m=$('pf-xm');if(!pfData)await pfLoad();const D=pfData;const nome=id=>{const a=D.alunos.find(x=>x.id===id);return a?(a.nome_aluno||a.email):''};
+  const sheets=[
+    {name:'Alunos',rows:[['Aluno','Idade','Responsável','WhatsApp','E-mail','Situação','Autorização LGPD','Cadastro'],...D.alunos.filter(a=>!a.is_admin).map(a=>[a.nome_aluno,a.idade==null?'':+a.idade,a.responsavel,a.whatsapp,a.email,ST[a.status]||a.status,a.consentimento?'Sim':'Não',fdata(a.created_at)])]},
+    {name:'Progresso',rows:[['Aluno','Atividade','Fase ou aula','Pontos','Data'],...D.prog.map(p=>{const l=STUB.find(x=>x.id===p.fase);return [nome(p.user_id),JOGOS[p.jogo]||p.jogo,p.jogo==='aula'&&l?l.t:p.fase,p.pontos==null?'':+p.pontos,fdata(p.updated_at)]})]},
+    {name:'Agendamentos',rows:[['Data','Aluno','Idade','Responsável','Bairro e cidade','Período','Mensagem'],...D.agend.map(a=>[fdata(a.created_at),a.nome,a.idade,a.responsavel,a.bairro,a.preferencia,a.mensagem])]},
+    {name:'Pedidos da loja',rows:[['Data','Categoria','Item'],...D.pedidos.map(p=>[fdata(p.created_at),p.produto,p.item])]}
+  ];
+  const a=document.createElement('a');a.href=URL.createObjectURL(xlsx(sheets));a.download=`imohub-dados-${new Date().toISOString().slice(0,10)}.xlsx`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+  if(m)m.textContent='Planilha baixada. Se não aparecer, confira a pasta de downloads.';
+}
+window.__imoXlsx=xlsx;
+$('aula').addEventListener('submit',async e=>{
+  if(e.target.id==='pf-login'){e.preventDefault();const m=$('pf-m'),btn=e.target.querySelector('button');btn.disabled=true;m.textContent='Conferindo...';const r=await B.signIn($('pf-email').value.trim(),$('pf-senha').value);btn.disabled=false;if(!r.ok)m.textContent=r.error;return}
+  if(e.target.id==='pf-rec'){e.preventDefault();const t=$('pf-txt').value.trim();if(!t)return;await B.addRecado(t);await pfLoad()}
+});
+$('aula').addEventListener('click',async e=>{
+  const gg=e.target.closest('[data-google]');if(gg){B.google(gg.dataset.google);return}
+  if(e.target.closest('#pf-sair')){await B.signOut();return}
+  if(e.target.closest('#pf-xlsx')){pfPlanilha();return}
+  const t=e.target.closest('[data-pf]');if(t){pfTab=t.dataset.pf;pfDraw();return}
+  const s=e.target.closest('[data-st]');if(s){s.disabled=true;const r=await B.status(s.dataset.id,s.dataset.st);if(r&&r.ok===false&&r.error)alert(r.error);await pfLoad();return}
+  const d=e.target.closest('[data-delrec]');if(d&&confirm('Apagar este recado?')){await B.delRecado(+d.dataset.delrec);await pfLoad()}
+});
+
+function sub(k){document.querySelectorAll('#al-in .subs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sub===k));['aulas','jogos','prog','materiais','recados'].forEach(x=>$('s-'+x).hidden=x!==k);if(k==='prog'&&B.aprovado)drawProg();if(k==='recados'&&B.aprovado)drawRecados()}
+document.querySelector('#al-in .subs').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;sub(b.dataset.sub)});
+function resetGames(){rid++;done={};busy=false;lock(false);load(0);qi=0;qs=0;qDraw();window.Ponte?.reset();window.Circuito?.reset();pick('setas')}
+resetGames();
+let curTab=null;
+const ids=['educacional','competitiva','aprenda','pratique','loja'];
+function show(id,scrollTo){
+  if(id==='aulas'||id==='aluno')id='aprenda';
+  const prof=id==='professora',les=prof?'__prof':/^aula-/.test(id)&&LS.some(l=>'aula-'+l.id===id)?id.slice(5):null;
+  if(!les&&!ids.includes(id))id='educacional';
+  const tab=les?'aprenda':id,wasLesson=!$('aula').hidden;
+  if(curTab==='pratique'&&tab!=='pratique')resetGames();if(curTab==='aprenda'&&tab!=='aprenda')sub('aulas');if(curTab==='loja'&&tab!=='loja')window.Loja?.close();curTab=tab;
+  document.body.classList.toggle('comp',tab==='competitiva');document.body.classList.toggle('shop',tab==='loja');document.body.classList.toggle('rosa',tab==='aprenda');document.body.classList.toggle('azul',tab==='pratique');
+  ids.forEach(x=>{$(x).hidden=les?true:x!==tab;$('t-'+x).setAttribute('aria-selected',x===tab)});
+  $('aula').hidden=!les;if(prof)renderProf();else if(les)renderLesson(les);else if(wasLesson&&tab==='aprenda')sub('aulas');
+  const hid=id==='aprenda'?'aluno':id;if(location.hash.slice(1)!==hid&&!(id==='educacional'&&location.hash==='#agendar'))history.replaceState(null,'','#'+hid);
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+  if(les||(wasLesson&&tab==='aprenda')){const el=les?$('aula'):$('aprenda');window.scrollTo({top:el.getBoundingClientRect().top+scrollY-document.querySelector('.tabbar').offsetHeight-document.querySelector('nav').offsetHeight-(les?0:12),behavior:les?'auto':rm});return}
+  const t=scrollTo?$(scrollTo):document.querySelector('.tabbar');
+  if(scrollTo||window.scrollY>t.offsetTop)t.scrollIntoView({behavior:rm});
+}
+ids.forEach(x=>$('t-'+x).addEventListener('click',()=>show(x)));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();show(a.dataset.go,a.dataset.scroll||a.dataset.go)});
+document.querySelectorAll('a[href="#agendar"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show('educacional','agendar')}));
+$('t-educacional').parentElement.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const cur=ids.find(x=>!$(x).hidden)||'aprenda';const n=ids[(ids.indexOf(cur)+(e.key==='ArrowRight'?1:ids.length-1))%ids.length];show(n);$('t-'+n).focus()});
+const h=location.hash.slice(1);
+if(h==='agendar')show('educacional','agendar');else if(ids.includes(h)||h==='aulas'||h==='aluno'||h.startsWith('aula-')||h==='professora')show(h);
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(ids.includes(k)||k==='aulas'||k==='aluno'||k.startsWith('aula-')||k==='professora')show(k);else if(k==='agendar')show('educacional','agendar')});
+
+function msg(){
+  const v=i=>$(i).value.trim();
+  const per=['p-manha','p-tarde','p-noite','p-sab'].filter(i=>$(i).checked).map(i=>$(i).value);
+  const l=['Olá, Prof. Mayane! Quero agendar uma aula experimental de robótica a domicílio.'];
+  if(v('resp'))l.push('Responsável: '+v('resp'));
+  if(v('aluno'))l.push('Aluno(a): '+v('aluno')+(v('idade')?', '+v('idade')+' anos':''));
+  if(v('bairro'))l.push('Bairro e cidade: '+v('bairro'));
+  if(per.length)l.push('Melhor período: '+per.join(', '));
+  if(v('exp'))l.push('Experiência com robótica: '+v('exp'));
+  if(v('obs'))l.push('Mensagem: '+v('obs'));
+  return 'https://wa.me/5571986802224?text='+encodeURIComponent(l.join('\n'));
+}
+const upd=()=>{$('send').href=msg();if($('resp').value.trim()&&$('aluno').value.trim())$('err').hidden=true};
+$('f').addEventListener('input',upd);$('f').addEventListener('change',upd);upd();
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('send').addEventListener('click',e=>{if(!$('resp').value.trim()||!$('aluno').value.trim()){e.preventDefault();$('err').hidden=false;($('resp').value.trim()?$('aluno'):$('resp')).focus()}});
+$('send').addEventListener('click',()=>{if(!$('resp').value.trim()||!$('aluno').value.trim())return;const v=i=>$(i).value.trim();B.addAgendamento({nome:v('aluno'),idade:v('idade'),responsavel:v('resp'),bairro:v('bairro'),preferencia:['p-manha','p-tarde','p-noite','p-sab'].filter(i=>$(i).checked).map(i=>$(i).value).join(', '),mensagem:[v('exp')&&'Experiência: '+v('exp'),v('obs')].filter(Boolean).join(' · ')}).catch(()=>{})});
+$('loja').addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a)return;const card=a.closest('article,.lj-card');const item=card?.querySelector('h3')?.textContent||'';const head=document.querySelector('#lj-list:not([hidden]) .lj-lhead h3');B.addPedido({produto:head?head.textContent:item,item:item||a.textContent.trim()}).catch(()=>{})});
+}
+</script>
+<script src="ponte.js"></script>
+<script src="circuito.js"></script>
+<script src="loja.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
