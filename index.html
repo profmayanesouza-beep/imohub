@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-imo.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Ìmọ̀ Hub · Robótica com Prof. May Souza</title>
 <meta name="claude:search" content="Ìmọ̀ Hub: site portfólio de uma professora de robótica em Salvador, com cinco abas: robótica educacional, robótica competitiva, Área do aluno, Pratique e Loja. A Área do aluno tem login com e-mail e senha cadastrados pela família e aprovação da professora; lá ficam as aulas ilustradas com quiz, o jogo Construa a ponte, o progresso do aluno, materiais didáticos e recados. A Área da professora aprova alunos, mostra agendamentos, pedidos da loja e progresso, e baixa tudo em planilha do Excel. A aba Pratique tem jogos abertos: Caminho das setas, Quiz do algoritmo e Circuito elétrico. A Loja tem impressões 3D, kit de engrenagens e cartas de desafios com pedido pelo WhatsApp. Login ligado ao Supabase, com modo demonstração. Também pode ser chamado de portfólio, landing page ou plataforma de aulas.">
@@ -80,7 +80,7 @@ nav .btn{min-height:44px;white-space:nowrap}
 @keyframes led{0%,12%,30%,48%,66%{fill:#33343c}20%,38%,56%,76%,100%{fill:#2fd38a}}
 </style>
 <nav><div class="wrap">
-  <a class="logo" href="#topo"><svg class="sensor adinkra" width="40" height="40" viewBox="-4 -4 128 128" role="img" aria-label="Símbolo adinkra Nea Onnim No Sua A, Ohu"><path d="M9.5 4L42 4M42 4L42 39.5M13 19L42 19M78 4L110.5 4M78 4L78 39.5M78 19L107 19M60 3.5L60 39.5M9.5 116L42 116M42 116L42 80.5M13 101L42 101M78 116L110.5 116M78 116L78 80.5M78 101L107 101M60 116.5L60 80.5M9.5 39.5L110.5 39.5M9.5 80.5L110.5 80.5M9.5 39.5L9.5 80.5M110.5 39.5L110.5 80.5M25.5 39.5L25.5 80.5M42 39.5L42 80.5M78 39.5L78 80.5M94.5 39.5L94.5 80.5M42 60L78 60" stroke="currentColor" fill="none" stroke-width="7.6" stroke-linecap="square" stroke-linejoin="round"/></svg><span class="lname"><b>Ìmọ̀ Hub</b><small>Prof. May Souza</small></span></a>
+  <a class="logo" href="#topo"><img class="logo-img" src="logo-imohub.png" width="44" height="44" alt="Logo do Ìmọ̀ Hub"><span class="lname"><b>Ìmọ̀ Hub</b><small>Prof. May Souza</small></span></a>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn nj" id="nav-al" href="#aluno" data-go="aprenda" style="border-color:#ffffff70">Entrar</a><a class="btn g" href="#educacional" data-go="educacional" data-scroll="agendar">Aula experimental</a></div>
 </div></nav>
 
@@ -652,6 +652,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .lj-img{position:relative;aspect-ratio:200/150;display:grid;place-items:center;background:#f1ebfa}
 .lj-c-3d{background:#e6f6ef}.lj-c-lego{background:#fff4d6}.lj-c-didatico{background:#e8f1fd}.lj-c-kit{background:#fbe8ef}
 .lj-img svg{width:80%;height:auto}.lj-img img{width:100%;height:100%;object-fit:cover}
+.logo-img{width:44px;height:44px;border-radius:10px;display:block;flex:none}
 .lj-cred{font-size:12.5px!important;margin:-4px 0 10px!important}.lj-cred a{color:inherit;text-decoration:underline}
 .lj-tag{position:absolute;top:10px;left:10px;font:700 12px Lexend,sans-serif;border-radius:999px;padding:4px 10px;background:#fff;color:#1b1724}
 .lj-tag.pronta{background:#2fd38a;color:#14101c}
