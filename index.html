@@ -1063,7 +1063,7 @@ function show(id,scrollTo){
   if(!les&&!ids.includes(id))id='educacional';
   const tab=les?'aprenda':id,wasLesson=!$('aula').hidden;
   if(curTab==='pratique'&&tab!=='pratique')resetGames();if(curTab==='aprenda'&&tab!=='aprenda')sub('aulas');if(curTab==='loja'&&tab!=='loja')window.Loja?.close();curTab=tab;
-  document.body.classList.toggle('comp',tab==='competitiva');document.body.classList.toggle('shop',tab==='loja');document.body.classList.toggle('rosa',tab==='aprenda');document.body.classList.toggle('azul',tab==='pratique');
+  document.body.classList.toggle('comp',tab==='competitiva');document.body.classList.toggle('shop',tab==='loja');document.body.classList.toggle('rosa',tab==='aprenda');document.body.classList.toggle('azul',tab==='pratique');{const ic={educacional:'educacional',competitiva:'competitiva',aprenda:'aluno',pratique:'pratique',loja:'loja'}[tab];const l=document.querySelector('link[rel=icon]');if(ic&&l){l.type='image/png';l.href='icone-'+ic+'.png';}}
   ids.forEach(x=>{$(x).hidden=les?true:x!==tab;$('t-'+x).setAttribute('aria-selected',x===tab)});
   $('aula').hidden=!les;if(prof)renderProf();else if(les)renderLesson(les);else if(wasLesson&&tab==='aprenda')sub('aulas');
   const hid=id==='aprenda'?'aluno':id;if(location.hash.slice(1)!==hid&&!(id==='educacional'&&location.hash==='#agendar'))history.replaceState(null,'','#'+hid);
