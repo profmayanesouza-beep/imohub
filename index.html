@@ -58,6 +58,7 @@ body.shop .lj-3d{background:#ffffff55;border-color:#5a2d9166}
 body.shop .lj-3d h3,body.shop .lj-3d .k,body.shop .lj-3d p{color:#14101c}
 body.shop footer a{color:#14101c}
 body.shop .lj-perks span{background:#5a2d91;color:#fff}
+body.shop .lj-dept{border-top:5px solid #5a2d91}body.shop .lj-ghost{color:#14101c}
 body.shop .lj-tag.pronta{background:#5a2d91;color:#fff}
 body.shop .lj-card{border-top:5px solid #5a2d91}
 body.shop .lj-c-3d{background:#efe7fb}
@@ -664,6 +665,33 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .lj-lhead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;background:var(--gray);border-radius:20px;padding:18px 20px;margin-bottom:18px}
 .lj-lhead small{color:var(--soft);font-weight:600}.lj-lhead h3{font-size:clamp(22px,3vw,30px);margin:2px 0 4px}.lj-lhead p{color:var(--soft);margin:0}
 .lj-lhead .lj-tag{position:static}
+.lj-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.lj-ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.lj-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lj-mosaic button{position:relative;border:0;padding:0;border-radius:20px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:#ffffff22}
+.lj-mosaic button:nth-child(1){transform:rotate(-2deg)}.lj-mosaic button:nth-child(4){transform:rotate(2deg)}
+.lj-mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.lj-mosaic button:hover img{transform:scale(1.05)}
+.lj-mosaic span{position:absolute;left:10px;bottom:10px;background:#fff;color:#14101c;font:700 13px Lexend,sans-serif;border-radius:999px;padding:5px 12px}
+.lj-sec{margin-bottom:clamp(36px,5vw,56px)}
+.lj-sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:16px}
+.lj-sh h3{font-size:clamp(24px,3vw,32px);margin:0}.lj-sh p{color:var(--soft);margin:0}
+.lj-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,260px);gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+.lj-rail>*{scroll-snap-align:start}
+.lj-mini .lj-img{aspect-ratio:1}.lj-mini .lj-body h3{font-size:17px}
+.lj-tag.novo{background:#ff6b5e;color:#fff}
+.lj-link{background:none;border:0;padding:0;min-height:44px;font:700 14px Lexend,sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer}
+.lj-depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.lj-dept{display:flex;flex-direction:column;text-align:left;border:0;padding:0;border-radius:24px;overflow:hidden;background:var(--gray);color:var(--ink);cursor:pointer;font:inherit;transition:transform .2s,box-shadow .2s}
+.lj-dept:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0002}
+.lj-dpics{display:grid;gap:3px;aspect-ratio:4/3;background:var(--line);overflow:hidden;grid-auto-rows:minmax(0,1fr);width:100%}
+.lj-dpics.n2,.lj-dpics.n4{grid-template-columns:1fr 1fr}.lj-dpics.n3{grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr))}.lj-dpics.n3>:first-child{grid-row:span 2}
+.lj-dpics img,.lj-dpics>span{width:100%;height:100%;object-fit:cover;display:grid;place-items:center;min-height:0}
+.lj-dpics svg{width:80%;height:auto}
+.lj-dtxt{flex:1;align-content:start;width:100%;display:grid;grid-template-columns:1fr auto;padding:16px 20px;gap:2px 10px;align-items:center}
+.lj-dtxt b{font:800 20px Lexend,sans-serif}.lj-dtxt small{color:var(--soft);font-weight:600;grid-column:1}.lj-darr{grid-row:1/3;grid-column:2;font-size:24px}
+.lj-fh{margin:28px 0 14px;font-size:20px}
+@media(max-width:760px){#loja .lj-hero .wrap{grid-template-columns:1fr}.lj-mosaic{grid-template-columns:repeat(4,1fr);gap:8px}.lj-mosaic span{display:none}.lj-mosaic button{border-radius:14px;transform:none!important}}
+
 .lj-pers{border:3px dashed var(--pur)}
 .lj-tag.pers{background:var(--pur);color:#fff}
 
@@ -674,12 +702,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <section role="tabpanel" id="loja" aria-labelledby="t-loja" hidden>
   <div class="band lj-hero"><div class="wrap">
     <div><h2>Loja</h2><p>Peças LEGO, impressões 3D e materiais para quem aprende e compete em robótica. Os pedidos são feitos direto comigo pelo WhatsApp.</p>
-    <div class="lj-perks"><span>Salvador e região</span><span>Encomendas personalizadas</span><span>Atendimento direto</span></div></div>
-    <div class="lj-3d"><h3>Tem uma ideia? Eu imprimo em 3D</h3><p>Suportes, peças de reposição, troféus e chaveiros sob medida para a sua equipe ou escola.</p><a class="btn g" href="https://wa.me/5571986802224?text=Ol%C3%A1%2C%20Prof.%20Mayane!%20Quero%20fazer%20uma%20encomenda%20em%203D." target="_blank" rel="noopener">Pedir orçamento</a></div>
+    <div class="lj-perks"><span>Salvador e região</span><span>Encomendas personalizadas</span><span>Atendimento direto</span></div>
+    <div class="lj-cta"><a class="btn g" href="#lj-catalogo" onclick="event.preventDefault();window.Loja&&Loja.close();document.getElementById('lj-catalogo').scrollIntoView({behavior:'smooth'})">Ver catálogo</a><a class="btn lj-ghost" href="https://wa.me/5571986802224?text=Ol%C3%A1%2C%20Prof.%20Mayane!%20Quero%20fazer%20uma%20encomenda%20em%203D." target="_blank" rel="noopener">Tem uma ideia? Eu imprimo em 3D</a></div></div>
+    <div class="lj-mosaic" id="lj-mosaic"></div>
   </div></div>
   <div class="band"><div class="wrap">
     <div id="loja-app"></div>
-    <p class="sample">Produtos e textos de exemplo: troque pelos seus produtos, fotos e preços.</p>
     <div class="lj-how"><div><b>1</b>Escolha o produto, toque em "Lista de itens" e escolha o modelo ou o personalizado.</div><div><b>2</b>A mensagem já vai pronta com o nome do produto.</div><div><b>3</b>Combinamos preço, entrega ou retirada.</div></div>
   </div></div>
 </section>
