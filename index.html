@@ -58,7 +58,7 @@ body.shop .lj-3d{background:#ffffff55;border-color:#5a2d9166}
 body.shop .lj-3d h3,body.shop .lj-3d .k,body.shop .lj-3d p{color:#14101c}
 body.shop footer a{color:#14101c}
 body.shop .lj-perks span{background:#5a2d91;color:#fff}
-body.shop .lj-dept{border-top:5px solid #5a2d91}body.shop .lj-ghost{color:#14101c}
+body.shop .lj-dept{border-top:5px solid #5a2d91}body.shop .lj-tabs [role=tab][aria-selected=true]{background:#5a2d91}body.shop .lj-dnav{color:#14101c}body.shop .lj-ghost{color:#14101c}
 body.shop .lj-tag.pronta{background:#5a2d91;color:#fff}
 body.shop .lj-card{border-top:5px solid #5a2d91}
 body.shop .lj-c-3d{background:#efe7fb}
@@ -638,7 +638,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </section>
 <style>
 #loja .lj-hero{background:var(--pur);color:#fff}
-#loja .lj-hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+#loja .lj-hero .wrap{display:block}
 #loja .lj-hero p{color:#e6dcf3}
 .lj-perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.lj-perks span{background:#ffffff1f;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
 .lj-3d{background:#ffffff14;border:2px dashed #ffffff55;border-radius:22px;padding:22px}
@@ -665,6 +665,33 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .lj-lhead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;background:var(--gray);border-radius:20px;padding:18px 20px;margin-bottom:18px}
 .lj-lhead small{color:var(--soft);font-weight:600}.lj-lhead h3{font-size:clamp(22px,3vw,30px);margin:2px 0 4px}.lj-lhead p{color:var(--soft);margin:0}
 .lj-lhead .lj-tag{position:static}
+.lj-brand{margin:0 0 20px;font-size:15px}
+.lj-dest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,52px);align-items:center}
+.lj-dest h2{font-size:clamp(30px,4.6vw,54px);line-height:1.05;margin:.35em 0 .3em}
+.lj-dest p{font-size:17px;margin:0 0 10px}
+#loja .lj-hero .lj-cred{font-size:13px;opacity:.9}#loja .lj-hero .lj-cred a{color:inherit}
+.lj-kick{display:inline-block;background:#fff;color:#14101c;font:700 13px Lexend,sans-serif;border-radius:999px;padding:6px 14px}
+.lj-dpic{aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:#ffffff33;box-shadow:0 18px 40px #0003}
+.lj-dpic img,.lj-dpic svg{width:100%;height:100%;object-fit:cover;display:block}
+.lj-dnav{display:flex;align-items:center;gap:12px;margin-top:20px;font-weight:700}
+.lj-dnav button{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.lj-search label{display:flex;align-items:center;gap:12px;border:2px solid var(--ink);border-radius:999px;padding:0 22px;background:#fff;min-height:60px;margin:0 0 24px;color:var(--ink)}
+.lj-search label:focus-within{outline:3px solid #5a2d91;outline-offset:2px}
+.lj-search svg{width:24px;height:24px;flex:none}
+.lj-search input{border:0;flex:1;min-width:0;font:500 17px Lexend,sans-serif;background:transparent;color:inherit;outline:none;padding:14px 0}
+.lj-tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 16px;margin:0 0 22px;scroll-snap-type:x proximity;border-bottom:2px solid var(--line)}
+.lj-tabs [role=tab]{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;width:112px;padding:12px 8px;border-radius:20px;border:2px solid transparent;background:var(--gray);color:var(--ink);font:700 13px/1.2 Lexend,sans-serif;text-align:center;cursor:pointer}
+.lj-tabs [role=tab]:hover{border-color:var(--ink)}
+.lj-tabs [role=tab][aria-selected=true]{background:var(--ink);color:#fff}
+.lj-tico{width:64px;height:64px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#fff}
+.lj-tico img{width:100%;height:100%;object-fit:cover}.lj-tico svg{width:92%;height:auto}
+.lj-tnew{background:#ff6b5e;color:#fff;font-size:28px}
+@media(min-width:900px){.lj-tabs{flex-wrap:wrap;overflow:visible}.lj-tabs [role=tab]{width:104px}}
+.lj-phead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
+.lj-phead h3{font-size:clamp(22px,3vw,32px);margin:.15em 0}.lj-phead p{color:var(--soft);margin:0}.lj-phead small{font-weight:700;color:var(--soft)}
+.lj-phead+.lj-grp{margin-bottom:16px}
+@media(max-width:760px){.lj-dest{grid-template-columns:1fr}.lj-dpic{order:-1}.lj-tabs [role=tab]{width:96px}.lj-tico{width:54px;height:54px}}
+
 .lj-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.lj-ghost{background:transparent;border:2px solid currentColor;color:inherit}
 .lj-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .lj-mosaic button{position:relative;border:0;padding:0;border-radius:20px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:#ffffff22}
@@ -701,10 +728,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </style>
 <section role="tabpanel" id="loja" aria-labelledby="t-loja" hidden>
   <div class="band lj-hero"><div class="wrap">
-    <div><h2>Loja</h2><p>Peças LEGO, impressões 3D e materiais para quem aprende e compete em robótica. Os pedidos são feitos direto comigo pelo WhatsApp.</p>
-    <div class="lj-perks"><span>Salvador e região</span><span>Encomendas personalizadas</span><span>Atendimento direto</span></div>
-    <div class="lj-cta"><a class="btn g" href="#lj-catalogo" onclick="event.preventDefault();window.Loja&&Loja.close();document.getElementById('lj-catalogo').scrollIntoView({behavior:'smooth'})">Ver catálogo</a><a class="btn lj-ghost" href="https://wa.me/5571986802224?text=Ol%C3%A1%2C%20Prof.%20Mayane!%20Quero%20fazer%20uma%20encomenda%20em%203D." target="_blank" rel="noopener">Tem uma ideia? Eu imprimo em 3D</a></div></div>
-    <div class="lj-mosaic" id="lj-mosaic"></div>
+    <p class="lj-brand"><b>Loja Ìmọ̀ Hub</b> · impressões 3D, peças LEGO e materiais de robótica · pedidos direto comigo pelo WhatsApp</p>
+    <div class="lj-dest" id="lj-destaque"></div>
   </div></div>
   <div class="band"><div class="wrap">
     <div id="loja-app"></div>
