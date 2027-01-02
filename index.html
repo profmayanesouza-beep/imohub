@@ -88,8 +88,10 @@ nav .btn{min-height:44px;white-space:nowrap}
 <style>
 .hero{background:var(--pur);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(36px,5.4vw,54px)}
-.hero p{color:#e6dcf3;font-size:clamp(17px,1.6vw,19px)}
+.hero h1{font-size:clamp(28px,3.9vw,42px);line-height:1.1}
+.hero p{color:#e6dcf3;font-size:clamp(16px,1.3vw,17px)}
+.hero.band{padding-block:clamp(24px,3.6vw,48px)}
+.hero svg{max-height:340px}
 .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
 .pick a{display:block;text-decoration:none;border-radius:18px;padding:16px 18px;background:#ffffff14;border:2px solid #ffffff30}
 .pick a:hover{border-color:var(--grn)}
@@ -101,7 +103,7 @@ body.shop .pick a.shop{border-color:#14101c;box-shadow:0 6px 0 #14101c}
 .pick b{display:block;font:700 18px Lexend,sans-serif}
 .pick span{font-size:14px;color:#d9cdea}
 .hero svg{width:100%;height:auto;display:block}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1;max-height:320px}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1;max-height:200px}}
 @media(max-width:420px){.pick{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="hero band" id="topo"><div class="wrap">
