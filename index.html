@@ -1159,5 +1159,40 @@ $('loja').addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"
 <script src="circuito.js"></script>
 <script src="loja.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<style id="clean">
+/* Layout mais enxuto: menos espaço e tamanhos menores */
+body{font-size:15px;line-height:1.55}
+h2{font-size:clamp(24px,2.8vw,34px)}h3{font-size:18px}
+.band{padding-block:clamp(28px,3.6vw,52px)}
+.btn{min-height:44px;padding:0 18px;font-size:15px}
+nav .wrap{padding-block:6px}nav .btn{min-height:40px}
+.logo svg{width:34px;height:34px}.lname b{font-size:18px}.lname small{font-size:12px}
+.hero.band{padding-block:clamp(20px,3vw,40px)}
+.hero h1{font-size:clamp(26px,3.3vw,38px)}
+.hero p{font-size:15.5px}
+.hero svg{max-height:290px}
+.pick{gap:10px;margin-top:18px}
+.pick a{padding:12px 14px;border-radius:14px}
+.pick b{font-size:15px}.pick span{font-size:12.5px;line-height:1.35;display:block;margin-top:2px}
+@media(min-width:821px){.tabs{padding:4px;gap:4px}.tabs button{min-height:40px;font-size:14.5px}}
+.cards{gap:14px;margin-top:20px}
+.card{padding:18px;border-radius:16px}
+.lj-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.lj-card{border-radius:18px}
+.lj-body{padding:12px 14px 14px}.lj-body h3{font-size:16.5px}.lj-body p{font-size:14px;margin-bottom:8px}
+.lj-search label{min-height:50px;margin-bottom:18px}.lj-search input{font-size:16px}
+.lj-tabs{gap:8px;padding-bottom:12px;margin-bottom:18px}
+.lj-tabs [role=tab]{width:92px;padding:9px 6px;border-radius:16px;font-size:12px;gap:6px}
+.lj-tico{width:50px;height:50px}
+.lj-dest h2{font-size:clamp(26px,3.6vw,40px)}
+.lj-dpic{max-height:340px;aspect-ratio:16/10}
+.lj-phead{margin-bottom:14px}.lj-phead h3{font-size:clamp(20px,2.4vw,26px)}
+p{margin-bottom:.85em}
+body.shop .hero h1{color:#14101c}
+#loja .lj-hero.band{padding-block:clamp(22px,3vw,40px)}.lj-brand{margin-bottom:12px;font-size:14px}
+@media(min-width:900px){.lj-tabs [role=tab]{width:92px}}
+@media(max-width:820px){.hero svg{max-height:170px}}
+@media(max-width:560px){.lj-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lj-body{padding:10px 10px 12px}.lj-body p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.lj-foot .btn{width:100%;padding:0 10px;font-size:13.5px}.lj-foot{flex-wrap:wrap}.pick span{display:none}}
+</style>
 </body>
 </html>
