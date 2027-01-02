@@ -47,7 +47,7 @@ body.rosa .soon a,body.azul .soon a{color:#5a2d91!important}
 body.rosa .lhead .back,body.rosa .lhead a{color:#14101c}
 body.rosa .pick a:not(.shop){background:#ffffff59;border-color:#14101c30;color:#14101c}body.rosa .pick a:not(.shop) span{color:#14101c;opacity:.85}
 body.shop{--pur:#ffc928;--grn:#5a2d91;--grn-ink:var(--ink);--pur2:#f2b705}
-body.shop nav,body.shop .tabs button[aria-selected=true],body.shop .lj-hero,body.shop .card .k,body.shop .lj-tag.pers{color:#14101c}
+body.shop nav,body.shop .tabs button[aria-selected=true],body.shop .lj-hero,body.shop .card .k{color:#14101c}
 body.shop .btn.g{color:#fff}
 body.shop #loja .lj-hero p{color:#14101c}
 body.shop footer{color:#14101c}
@@ -62,7 +62,7 @@ body.shop .lj-dept{border-top:5px solid #5a2d91}body.shop .lj-tabs [role=tab][ar
 body.shop .lj-tag.pronta{background:#5a2d91;color:#fff}
 body.shop .lj-card{border-top:5px solid #5a2d91}
 body.shop .lj-c-3d{background:#efe7fb}
-body.shop .lj-pers{border-color:#5a2d91}
+body.shop .lj-sob{border-color:#5a2d91}
 nav,footer,.hero,.win,.medal,.tabs button,.btn,.card .k,.trail i,.pick a{transition:background-color .4s,color .4s,border-color .4s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -718,8 +718,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .lj-fh{margin:28px 0 14px;font-size:20px}
 @media(max-width:760px){#loja .lj-hero .wrap{grid-template-columns:1fr}.lj-mosaic{grid-template-columns:repeat(4,1fr);gap:8px}.lj-mosaic span{display:none}.lj-mosaic button{border-radius:14px;transform:none!important}}
 
-.lj-pers{border:3px dashed var(--pur)}
-.lj-tag.pers{background:var(--pur);color:#fff}
+.lj-sob{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;border:3px dashed var(--pur);border-radius:20px;padding:14px 18px;margin:0 0 20px;background:#fff}
+.lj-sob b{display:block;font:700 17px Lexend,sans-serif}.lj-sob span{color:var(--soft);font-size:15px}
+.lj-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;max-width:860px}
+.lj-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.lj-form label span{font-weight:400;color:var(--soft);font-size:14px}
+.lj-form input,.lj-form select,.lj-form textarea{font:400 16px Lexend,sans-serif;border:2px solid #b9b3c6;border-radius:12px;padding:11px 13px;background:#fff;color:var(--ink);min-height:48px;width:100%;box-sizing:border-box}
+.lj-form textarea{resize:vertical}
+.lj-form :is(input,select,textarea):focus{outline:3px solid #5a2d91;outline-offset:1px;border-color:#5a2d91}
+.lj-form [aria-invalid=true]{border-color:#b3261e}
+.lj-form .w{grid-column:1/-1;margin:0}.lj-fnote{color:var(--soft);font-size:14px}.lj-ferr{color:#b3261e;font-weight:700}.lj-ferr:empty{display:none}
+@media(max-width:620px){.lj-form{grid-template-columns:minmax(0,1fr)}.lj-sob .btn{width:100%}}
 
 .lj-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .lj-how div{background:var(--gray);border-radius:18px;padding:18px}.lj-how b{display:block;font:800 26px Lexend,sans-serif;color:var(--pur)}
@@ -732,7 +741,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div></div>
   <div class="band"><div class="wrap">
     <div id="loja-app"></div>
-    <div class="lj-how"><div><b>1</b>Escolha o produto, toque em "Lista de itens" e escolha o modelo ou o personalizado.</div><div><b>2</b>A mensagem já vai pronta com o nome do produto.</div><div><b>3</b>Combinamos preço, entrega ou retirada.</div></div>
+    <div class="lj-how"><div><b>1</b>Escolha o departamento e o modelo. Se tiver outra ideia, use a Encomenda sob medida.</div><div><b>2</b>O WhatsApp abre com a mensagem pronta.</div><div><b>3</b>Combinamos preço, entrega ou retirada.</div></div>
   </div></div>
 </section>
 <section id="aula" hidden></section>
